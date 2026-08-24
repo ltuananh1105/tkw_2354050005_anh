@@ -1,4 +1,6 @@
-import { initToTop } from "./nav.js";
-import { initNav } from "./nav.js";
+import { initToTop, initNav } from "./nav.js";
+import { initTheme } from "./theme.js";
+
 initToTop();
 initNav();
+initTheme();

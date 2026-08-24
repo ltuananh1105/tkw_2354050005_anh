@@ -13,16 +13,11 @@
   --color-accent-600: #c75e43;
   --color-accent-700: #a4452c;
 
-  --color-ink: #18181b;
-  --color-ink-invert: #ffffff;
-  --color-muted: #71717a;
-  --color-muted-invert: #a1a1aa;
-  --color-line: #e4e4e7;
-  --color-line-invert: #27272a;
-  --color-surface: #fffdf9;
-  --color-surface-alt: #f8f4ee;
-  --color-surface-dark: #18181b;
-  --color-surface-dark-alt: #27272a;
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
 
   --font-display: "Montserrat", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -32,6 +27,22 @@
   --radius-pill: 9999px;
 }
 
+:root {
+  --color-ink: #18181b;
+  --color-muted: #71717a;
+  --color-line: #e4e4e7;
+  --color-surface: #fffdf9;
+  --color-surface-alt: #f8f4ee;
+}
+
+.dark {
+  --color-ink: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-line: #27272a;
+  --color-surface: #09090b;
+  --color-surface-alt: #18181b;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -39,13 +50,14 @@
   }
 
   body {
-    @apply bg-surface text-ink font-body antialiased;
+    @apply bg-surface text-ink font-body antialiased transition-colors duration-200;
   }
 
   h1,
   h2,
-  h3 {
-    @apply font-display tracking-tight;
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-ink;
   }
 
   :focus-visible {
@@ -54,42 +66,62 @@
 }
 
 @layer components {
+  /* 1. Section container */
   .section {
-    @apply mx-auto flex w-full max-w-7xl flex-row items-center justify-between gap-24 px-5 py-20 lg:py-28;
+    @apply mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-14 px-5 py-16 lg:py-24;
   }
 
+  /* 2. Eyebrow */
   .eyebrow {
     @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
   }
 
+  /* 3. Button Base */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer;
   }
 
+  /* 4. Button Primary */
   .btn-primary {
     @apply bg-brand-600 text-white hover:bg-brand-700;
   }
 
+  /* 5. Button Ghost */
   .btn-ghost {
     @apply border border-line text-ink hover:bg-surface-alt;
   }
 
+  /* 6. Button Large */
   .btn-lg {
     @apply px-7 py-3.5 text-base;
   }
 
-  .feature {
-    @apply mt-5 text-lg font-bold;
-  }
-
+  /* 7. Card */
   .card {
-    @apply rounded-card border border-line bg-surface p-6;
+    @apply rounded-card border border-line bg-surface p-6 transition-colors;
   }
 
+  /* 8. Badge */
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-xs font-semibold;
   }
 
+  /* 9. Form Input */
+  .form-input {
+    @apply w-full rounded-btn border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-brand-600 focus:outline-2 focus:outline-brand-600;
+  }
+
+  /* 10. Form Group */
+  .form-group {
+    @apply flex flex-col gap-2;
+  }
+
+  /* 11. Feature title */
+  .feature {
+    @apply font-display text-lg font-bold text-ink;
+  }
+
+  /* 12. Ticket */
   .ticket {
     @apply relative rounded-card border border-line bg-surface p-6 shadow-xl;
   }
@@ -97,30 +129,30 @@
   .ticket::after {
     content: "";
     @apply absolute inset-x-0 -bottom-2 h-4;
-
     background-image: radial-gradient(
       circle at 6px 0,
       transparent 6px,
       var(--color-surface) 6px
     );
-
     background-size: 12px 12px;
     background-repeat: repeat-x;
   }
+
+  /* 13. Back to Top */
   .to-top {
     position: fixed;
     right: 24px;
     bottom: 24px;
     z-index: 50;
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-}
+    transition: opacity 0.2s, visibility 0.2s;
+  }
 
-.to-top.is-visible {
+  .to-top.is-visible {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-}
+  }
 }
