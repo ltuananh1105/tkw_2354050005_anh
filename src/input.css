@@ -55,7 +55,7 @@
 
 @layer components {
   .section {
-    @apply mx-auto flex w-full max-w-[1280px] flex-row items-center justify-between gap-[96px] px-5 py-20 lg:py-28;
+    @apply mx-auto flex w-full max-w-7xl flex-row items-center justify-between gap-24 px-5 py-20 lg:py-28;
   }
 
   .eyebrow {

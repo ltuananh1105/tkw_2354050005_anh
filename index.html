@@ -1,58 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tao CV</title>
-    <meta name="description" content="Tạo CV chuyên nghiệp nhanh chóng, giúp bạn nổi bật trong mắt nhà tuyển dụng">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo CV | Create CV — Nhanh, Đẹp, Chuyên Nghiệp</title>
+  <meta name="description"
+    content="Tạo CV chuyên nghiệp trong 10 phút. Chọn mẫu, nhập thông tin, xuất PDF — không cần biết thiết kế, không cần thẻ ngân hàng.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
-    <link rel="stylesheet" href="./dist/output.css">
-
-
+  <link rel="stylesheet" href="./dist/output.css">
 </head>
+
 <body>
-    <!-- BUỔI 4 · Tính năng 2 — mốc theo dõi cuộn trang.
+  <!-- BUỔI 4 · Tính năng 2 — mốc theo dõi cuộn trang.
        Một thẻ rỗng cao 1px đặt ngay đầu <body>. Khi nó trôi khỏi màn hình
        nghĩa là trang đã cuộn. IntersectionObserver chỉ báo đúng hai lần
        (lúc ra, lúc vào); sự kiện scroll bắn hàng trăm lần mỗi giây. -->
   <div id="nav-sentinel" aria-hidden="true" class="h-px w-full"></div>
-    <a href="#main"
-    class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
-   Bỏ qua đến nội dung chính
-    </a>
+
+  <a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
+    Bỏ qua đến nội dung chính
+  </a>
+
+  <!-- ===== NAVBAR ===== -->
   <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
-         aria-label="Điều hướng chính">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
       <a href="./index.html" class="flex items-center gap-2.5">
         <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600
-                     font-display text-lg font-extrabold text-white">CV</span>
+                             font-display text-lg font-extrabold text-white">CV</span>
         <span class="font-display text-xl font-extrabold">Create CV</span>
       </a>
+
       <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
-        <li><a href="#tinh-nang" class="hover:text-brand-600">Mẫu CV</a></li>
-        <li><a href="#cach-hoat-dong" class="hover:text-brand-600">Tính năng</a></li>
+        <li><a href="#mau-cv" class="hover:text-brand-600">Mẫu CV</a></li>
+        <li><a href="#tinh-nang" class="hover:text-brand-600">Tính năng</a></li>
         <li><a href="#bang-gia" class="hover:text-brand-600">Bảng giá</a></li>
         <li><a href="#cau-hoi" class="hover:text-brand-600">Hướng dẫn</a></li>
       </ul>
 
       <div class="flex items-center gap-2">
         <a href="#cta" class="btn btn-primary hidden lg:inline-flex">Dùng thử 30 ngày</a>
-        <button type="button"
-                class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
-                aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <button type="button" class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
+          aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
       </div>
     </nav>
+
+    <!-- Mobile menu -->
     <div id="nav-mobile" class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden">
       <ul class="flex flex-col gap-1 text-base font-medium">
+        <li><a href="#mau-cv" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Mẫu CV</a></li>
         <li><a href="#tinh-nang" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Tính năng</a></li>
         <li><a href="#cach-hoat-dong" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Cách hoạt động</a></li>
         <li><a href="#bang-gia" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Bảng giá</a></li>
@@ -64,40 +71,40 @@
 
   <main id="main">
 
-    <section class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16"
-            aria-labelledby="hero-title">
+    <!-- ===== 1. HERO ===== -->
+    <section id="hero" class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16" aria-labelledby="hero-title">
 
-      <div class="flex flex-col max-w-[736px] gap-[40px]">
+      <div class="flex flex-col max-w-3xl gap-10">
         <p class="eyebrow">Dành cho sinh viên và người đi làm</p>
 
-        <h1 id="hero-title" class="font-body text-[60px] font-black leading-none">
+        <h1 id="hero-title" class="font-display text-6xl font-black leading-none">
           Tạo CV chuyên nghiệp.<br />
           Chạm gần hơn tới công việc mơ ước.
         </h1>
 
-        <p class="max-w-[736px] font-body text-xl font-normal leading-[150%] text-[#6B7280]">
+        <p class="max-w-3xl font-body text-xl font-normal leading-relaxed text-muted">
           Chọn mẫu CV phù hợp, nhập thông tin học vấn, kỹ năng và kinh nghiệm
           rồi xuất CV PDF trong vài phút. Không cần biết thiết kế, không phải
           căn chỉnh từng dòng.
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-3">
           <a href="#bang-gia"
-            class="inline-flex items-center justify-center h-[48px] px-[20px] py-[12px] rounded-[8px] bg-[#0994ff] text-white font-medium hover:opacity-90 transition-opacity">
+            class="inline-flex items-center justify-center h-12 px-5 py-3 rounded-btn bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-colors">
             Dùng thử 30 ngày
           </a>
-
           <a href="#cach-hoat-dong"
-            class="inline-flex items-center justify-center h-[48px] px-[20px] py-[12px] rounded-[8px] bg-[#0994ff] text-white font-medium hover:opacity-90 transition-opacity">
+            class="inline-flex items-center justify-center h-12 px-5 py-3 rounded-btn border border-line font-semibold hover:bg-surface-alt transition-colors">
             Xem cách hoạt động
           </a>
         </div>
 
-        <p class="mt-5 text-sm text-muted">
+        <p class="text-sm text-muted">
           Mẫu CV miễn phí · Xuất CV PDF · Chỉnh sửa không giới hạn
         </p>
       </div>
 
+      <!-- CV preview card -->
       <div class="ticket mx-auto max-w-sm">
         <div class="flex items-start justify-between">
           <div>
@@ -106,7 +113,6 @@
             </p>
             <p class="font-display text-lg font-bold">Nguyễn Văn An</p>
           </div>
-
           <span class="badge bg-brand-50 text-brand-700">
             Đã hoàn thành
           </span>
@@ -117,17 +123,14 @@
             <dt class="text-muted">Vị trí</dt>
             <dd class="font-medium">Frontend Developer</dd>
           </div>
-
           <div class="flex justify-between gap-4">
             <dt class="text-muted">Kỹ năng</dt>
             <dd class="font-medium">React, JavaScript, Tailwind</dd>
           </div>
-
           <div class="flex justify-between gap-4">
             <dt class="text-muted">Kinh nghiệm</dt>
             <dd class="font-medium">2 năm phát triển web</dd>
           </div>
-
           <div class="flex justify-between gap-4">
             <dt class="text-muted">Học vấn</dt>
             <dd class="font-medium">Đại học CNTT</dd>
@@ -143,79 +146,66 @@
       </div>
     </section>
 
-    <section aria-labelledby="doitac-title" class="bg-surface-alt border-y border-line">
+    <!-- ===== 2. ĐỐI TƯỢNG ===== -->
+    <section id="doi-tuong" class="bg-surface-alt border-y border-line" aria-labelledby="doitac-title">
       <div class="mx-auto w-full max-w-6xl px-5 py-12">
-
-        <h2 id="doitac-title"
-            class="text-center text-sm font-medium text-muted">
+        <h2 id="doitac-title" class="text-center text-sm font-medium text-muted">
           Phù hợp với những người đang chuẩn bị bước tiếp theo trong sự nghiệp
         </h2>
-
-        <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 font-display text-lg font-bold text-muted">
+        <ul
+          class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 font-display text-lg font-bold text-muted">
           <li>Sinh viên chuẩn bị thực tập</li>
           <li>Người mới tốt nghiệp</li>
           <li>Người đang chuyển việc</li>
           <li>Ứng viên ngành IT</li>
         </ul>
-
       </div>
     </section>
 
-    <section id="tinh-nang"
-              class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28"
-              aria-labelledby="tinh-nang-title">
+    <!-- ===== 3. TÍNH NĂNG ===== -->
+    <section id="tinh-nang" class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28" aria-labelledby="tinh-nang-title">
 
-        <div class="max-w-2xl">
-          <p class="font-display text-xs font-semibold uppercase text-brand-600">
-            Tính năng
+      <div class="max-w-2xl">
+        <p class="font-display text-xs font-semibold uppercase text-brand-600">
+          Tính năng
+        </p>
+        <h2 id="tinh-nang-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
+          Tạo một CV hoàn chỉnh mà không phải tự thiết kế từ đầu.
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          Chọn mẫu, nhập thông tin và xuất CV PDF. Bạn tập trung vào nội dung
+          thay vì mất thời gian căn chỉnh từng phần.
+        </p>
+      </div>
+
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="rounded-card border border-line bg-surface p-6">
+          <h3 class="feature">Chọn mẫu CV</h3>
+          <p class="mt-2 text-muted">
+            Chọn mẫu phù hợp với ngành học hoặc vị trí ứng tuyển.
+            Bố cục phần thông tin cá nhân, học vấn, kỹ năng và kinh nghiệm
+            đã được sắp xếp sẵn.
           </p>
-
-          <h2 id="tinh-nang-title"
-              class="mt-4 text-3xl font-extrabold sm:text-4xl">
-            Tạo một CV hoàn chỉnh mà không phải tự thiết kế từ đầu.
-          </h2>
-
-          <p class="mt-4 text-lg text-muted">
-            Chọn mẫu, nhập thông tin và xuất CV PDF. Bạn tập trung vào nội dung
-            thay vì mất thời gian căn chỉnh từng phần.
+        </li>
+        <li class="rounded-card border border-line bg-surface p-6">
+          <h3 class="feature">Nhập thông tin trực tiếp</h3>
+          <p class="mt-2 text-muted">
+            Điền họ tên, vị trí ứng tuyển, học vấn, kỹ năng và kinh nghiệm
+            vào biểu mẫu. Nội dung CV được cập nhật ngay khi bạn chỉnh sửa.
           </p>
-        </div>
-
-        <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-          <li class="rounded-card border border-line bg-surface p-6">
-            <h3 class="feature">Chọn mẫu CV</h3>
-
-            <p class="mt-2 text-muted">
-              Chọn mẫu phù hợp với ngành học hoặc vị trí ứng tuyển.
-              Bố cục phần thông tin cá nhân, học vấn, kỹ năng và kinh nghiệm
-              đã được sắp xếp sẵn.
-            </p>
-          </li>
-
-          <li class="rounded-card border border-line bg-surface p-6">
-            <h3 class="feature">Nhập thông tin trực tiếp</h3>
-
-            <p class="mt-2 text-muted">
-              Điền họ tên, vị trí ứng tuyển, học vấn, kỹ năng và kinh nghiệm
-              vào biểu mẫu. Nội dung CV được cập nhật ngay khi bạn chỉnh sửa.
-            </p>
-          </li>
-
-          <li class="rounded-card border border-line bg-surface p-6">
-            <h3 class="feature">Xuất CV PDF</h3>
-
-            <p class="mt-2 text-muted">
-              Kiểm tra bản xem trước, sửa những phần chưa phù hợp và xuất CV
-              thành file PDF để gửi qua email hoặc tải lên website tuyển dụng.
-            </p>
-          </li>
-
-        </ul>
+        </li>
+        <li class="rounded-card border border-line bg-surface p-6">
+          <h3 class="feature">Xuất CV PDF</h3>
+          <p class="mt-2 text-muted">
+            Kiểm tra bản xem trước, sửa những phần chưa phù hợp và xuất CV
+            thành file PDF để gửi qua email hoặc tải lên website tuyển dụng.
+          </p>
+        </li>
+      </ul>
     </section>
-    <section id="cach-hoat-dong"
-         class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28"
-         aria-labelledby="cach-title">
+
+    <!-- ===== 4. CÁCH HOẠT ĐỘNG ===== -->
+    <section id="cach-hoat-dong" class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28" aria-labelledby="cach-title">
       <div>
         <p class="eyebrow">Cách hoạt động</p>
         <h2 id="cach-title">
@@ -225,9 +215,7 @@
       <ol class="mt-12 grid gap-8 md:grid-cols-3">
         <li>
           <span class="text-sm font-bold text-brand-600">01</span>
-          <h3 class="mt-3 text-xl font-bold">
-            Chọn mẫu
-          </h3>
+          <h3 class="mt-3 text-xl font-bold">Chọn mẫu</h3>
           <p class="mt-2 text-muted">
             Xem các mẫu CV và chọn bố cục phù hợp với ngành học
             hoặc vị trí bạn đang ứng tuyển.
@@ -235,9 +223,7 @@
         </li>
         <li>
           <span class="text-sm font-bold text-brand-600">02</span>
-          <h3 class="mt-3 text-xl font-bold">
-            Điền thông tin
-          </h3>
+          <h3 class="mt-3 text-xl font-bold">Điền thông tin</h3>
           <p class="mt-2 text-muted">
             Nhập thông tin cá nhân, mục tiêu nghề nghiệp, học vấn,
             kỹ năng và kinh nghiệm. Bạn có thể chỉnh sửa bất cứ lúc nào.
@@ -245,23 +231,340 @@
         </li>
         <li>
           <span class="text-sm font-bold text-brand-600">03</span>
-          <h3 class="mt-3 text-xl font-bold">
-            Tải CV
-          </h3>
+          <h3 class="mt-3 text-xl font-bold">Tải CV</h3>
           <p class="mt-2 text-muted">
             Kiểm tra bản xem trước, sửa những phần chưa phù hợp
             và xuất CV dưới dạng PDF để gửi cho nhà tuyển dụng.
           </p>
         </li>
-        </ol>
+      </ol>
     </section>
-    <!-- BUỔI 4 · Bài khởi động — nút lên đầu trang, hiện sau khi cuộn quá 400px -->
+
+    <!-- ===== 5. MẪU CV ===== -->
+    <section id="mau-cv" class="bg-surface-alt border-y border-line" aria-labelledby="mau-cv-title">
+      <div class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Mẫu CV</p>
+          <h2 id="mau-cv-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
+            Hơn 12 mẫu CV cho từng ngành và vị trí.
+          </h2>
+          <p class="mt-4 text-lg text-muted">
+            Mỗi mẫu đã được kiểm tra bởi chuyên viên tuyển dụng.
+            Bố cục rõ ràng, phông chữ đọc được, đúng tỷ lệ in A4.
+          </p>
+        </div>
+        <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="card flex flex-col gap-3">
+            <span class="eyebrow">IT · Kỹ thuật</span>
+            <h3 class="text-lg font-bold">Mẫu Developer</h3>
+            <p class="text-sm text-muted">
+              Bố cục 2 cột, có phần kỹ năng kỹ thuật
+              và liên kết GitHub, portfolio.
+            </p>
+          </li>
+          <li class="card flex flex-col gap-3">
+            <span class="eyebrow">Kinh doanh · Marketing</span>
+            <h3 class="text-lg font-bold">Mẫu Business</h3>
+            <p class="text-sm text-muted">
+              Nhấn mạnh thành tích bằng số: doanh số,
+              tỷ lệ chuyển đổi, quy mô dự án.
+            </p>
+          </li>
+          <li class="card flex flex-col gap-3">
+            <span class="eyebrow">Thực tập · Entry-level</span>
+            <h3 class="text-lg font-bold">Mẫu Internship</h3>
+            <p class="text-sm text-muted">
+              Dành riêng cho sinh viên năm 3–4, đặt
+              học vấn và dự án môn học lên đầu.
+            </p>
+          </li>
+          <li class="card flex flex-col gap-3">
+            <span class="eyebrow">Chuyển ngành · Mid-senior</span>
+            <h3 class="text-lg font-bold">Mẫu Career Change</h3>
+            <p class="text-sm text-muted">
+              Làm nổi kỹ năng chuyển giao được: quản lý
+              dự án, giao tiếp, phân tích dữ liệu.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 6. ĐÁNH GIÁ ===== -->
+    <section id="danh-gia" class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28" aria-labelledby="danh-gia-title">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Đánh giá từ người dùng</p>
+        <h2 id="danh-gia-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
+          Người thật. Kết quả thật.
+        </h2>
+      </div>
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="card flex flex-col gap-4">
+          <p class="text-base leading-relaxed">
+            "Tôi làm xong CV trong 25 phút, gửi 3 công ty và được gọi phỏng vấn
+            trong vòng một tuần. Trước đó tôi mất 3 ngày tự làm bằng Word mà
+            vẫn không đẹp."
+          </p>
+          <div class="mt-auto border-t border-line pt-4">
+            <p class="font-semibold">Trần Minh Khoa</p>
+            <p class="text-sm text-muted">Sinh viên năm 4, Đại học Bách Khoa TP.HCM</p>
+          </div>
+        </li>
+        <li class="card flex flex-col gap-4">
+          <p class="text-base leading-relaxed">
+            "Tôi đang chuyển từ kế toán sang data analyst. Mẫu Career Change giúp
+            tôi sắp xếp lại kinh nghiệm theo hướng phân tích số liệu — nhà tuyển
+            dụng hiểu ngay tôi có thể làm gì."
+          </p>
+          <div class="mt-auto border-t border-line pt-4">
+            <p class="font-semibold">Nguyễn Thị Lan Anh</p>
+            <p class="text-sm text-muted">Chuyển ngành sau 4 năm làm kế toán</p>
+          </div>
+        </li>
+        <li class="card flex flex-col gap-4">
+          <p class="text-base leading-relaxed">
+            "HR xem CV hay hỏi tôi dùng công cụ gì. Bố cục rõ, không bị lộn xộn
+            khi in ra. Tôi đã giới thiệu cho cả nhóm 7 người trong lớp."
+          </p>
+          <div class="mt-auto border-t border-line pt-4">
+            <p class="font-semibold">Phạm Đức Anh</p>
+            <p class="text-sm text-muted">Frontend Intern tại FPT Software</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== 7. BẢNG GIÁ ===== -->
+    <section id="bang-gia" class="bg-surface-alt border-y border-line" aria-labelledby="bang-gia-title">
+      <div class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Bảng giá</p>
+          <h2 id="bang-gia-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
+            Trả theo tháng. Hủy bất cứ lúc nào.
+          </h2>
+          <p class="mt-4 text-lg text-muted">
+            Gói miễn phí đủ để làm 1 CV. Nâng cấp khi cần thêm mẫu và tính năng nâng cao.
+          </p>
+        </div>
+        <ul class="mt-14 grid gap-6 lg:grid-cols-3">
+
+          <!-- Gói Miễn phí -->
+          <li class="card flex flex-col gap-6">
+            <div>
+              <h3 class="text-xl font-bold">Miễn phí</h3>
+              <p class="mt-1 text-sm text-muted">Đủ để bắt đầu. Không cần thẻ.</p>
+            </div>
+            <p class="text-4xl font-extrabold">
+              0 đ<span class="text-base font-normal text-muted">/tháng</span>
+            </p>
+            <ul class="flex flex-col gap-2 text-sm">
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>1 CV đang hoạt động</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>3 mẫu cơ bản</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Xuất PDF không watermark</li>
+              <li class="flex gap-2 text-muted"><span>–</span>Tùy chỉnh màu sắc</li>
+              <li class="flex gap-2 text-muted"><span>–</span>Nhiều phiên bản CV</li>
+            </ul>
+            <a href="#cta" class="btn btn-ghost mt-auto w-full">Bắt đầu miễn phí</a>
+          </li>
+
+          <!-- Gói Pro -->
+          <li class="card relative flex flex-col gap-6 border-brand-600 ring-2 ring-brand-600">
+            <span class="badge bg-brand-600 text-white absolute -top-3 left-6">Phổ biến nhất</span>
+            <div>
+              <h3 class="text-xl font-bold">Pro</h3>
+              <p class="mt-1 text-sm text-muted">Cho người đang tìm việc nghiêm túc.</p>
+            </div>
+            <p class="text-4xl font-extrabold">
+              49.000 đ<span class="text-base font-normal text-muted">/tháng</span>
+            </p>
+            <ul class="flex flex-col gap-2 text-sm">
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>CV không giới hạn</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>12 mẫu CV đầy đủ</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Tùy chỉnh màu sắc và phông chữ</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Lưu nhiều phiên bản CV</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Link chia sẻ CV online</li>
+            </ul>
+            <a href="#cta" class="btn btn-primary mt-auto w-full">Dùng thử 30 ngày</a>
+          </li>
+
+          <!-- Gói Nhóm -->
+          <li class="card flex flex-col gap-6">
+            <div>
+              <h3 class="text-xl font-bold">Nhóm</h3>
+              <p class="mt-1 text-sm text-muted">Cho câu lạc bộ, trung tâm hướng nghiệp.</p>
+            </div>
+            <p class="text-4xl font-extrabold">
+              99.000 đ<span class="text-base font-normal text-muted">/tháng</span>
+            </p>
+            <ul class="flex flex-col gap-2 text-sm">
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Tối đa 10 tài khoản thành viên</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Tất cả tính năng Pro</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Bảng quản lý CV của nhóm</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Mẫu riêng cho tổ chức</li>
+              <li class="flex gap-2"><span class="text-brand-600 font-bold">✓</span>Hỗ trợ ưu tiên qua email</li>
+            </ul>
+            <a href="#cta" class="btn btn-ghost mt-auto w-full">Liên hệ tư vấn</a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 8. SO SÁNH ===== -->
+    <section id="so-sanh" class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28" aria-labelledby="so-sanh-title">
+      <div class="max-w-2xl">
+        <p class="eyebrow">So sánh</p>
+        <h2 id="so-sanh-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
+          Tại sao không tự làm CV bằng Word?
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          Word linh hoạt nhưng dễ lỗi định dạng khi in, khi gửi email,
+          khi mở trên máy khác vì font khác nhau.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2">
+        <div class="card">
+          <h3 class="text-lg font-bold text-muted">Tự làm bằng Word</h3>
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            <li class="flex gap-2">
+              <span class="text-accent-500 font-bold shrink-0">✗</span>
+              Căn chỉnh lệch khi mở trên máy khác vì font khác nhau
+            </li>
+            <li class="flex gap-2">
+              <span class="text-accent-500 font-bold shrink-0">✗</span>
+              In ra A4 bị cắt lề hoặc tràn trang
+            </li>
+            <li class="flex gap-2">
+              <span class="text-accent-500 font-bold shrink-0">✗</span>
+              Mất 2–4 tiếng để có bản trông ra hồn
+            </li>
+            <li class="flex gap-2">
+              <span class="text-accent-500 font-bold shrink-0">✗</span>
+              Chỉnh 1 dòng là cả trang bị xô lệch
+            </li>
+          </ul>
+        </div>
+        <div class="card border-brand-600 ring-1 ring-brand-600">
+          <h3 class="text-lg font-bold text-brand-600">Create CV</h3>
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            <li class="flex gap-2">
+              <span class="text-brand-600 font-bold shrink-0">✓</span>
+              Bố cục cố định, xuất PDF đúng như xem trước
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brand-600 font-bold shrink-0">✓</span>
+              Đúng tỷ lệ A4, lề chuẩn theo tiêu chuẩn in ấn
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brand-600 font-bold shrink-0">✓</span>
+              Hoàn thành trong 10–25 phút tùy lượng thông tin
+            </li>
+            <li class="flex gap-2">
+              <span class="text-brand-600 font-bold shrink-0">✓</span>
+              Chỉnh nội dung không ảnh hưởng đến bố cục
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. CÂU HỎI THƯỜNG GẶP ===== -->
+    <section id="cau-hoi" class="bg-surface-alt border-y border-line" aria-labelledby="cau-hoi-title">
+      <div class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Câu hỏi thường gặp</p>
+          <h2 id="cau-hoi-title" class="mt-4 text-3xl font-extrabold sm:text-4xl">
+            Trả lời nhanh trước khi bạn bắt đầu.
+          </h2>
+        </div>
+        <dl class="mt-14 grid gap-6 sm:grid-cols-2">
+          <div class="card">
+            <dt class="text-lg font-bold">CV xuất ra có watermark không?</dt>
+            <dd class="mt-2 text-muted">
+              Không. Cả gói miễn phí lẫn gói Pro đều xuất PDF sạch,
+              không có logo hay chữ "Made with CreateCV" ở bất kỳ đâu trong file.
+            </dd>
+          </div>
+          <div class="card">
+            <dt class="text-lg font-bold">Nhà tuyển dụng có đọc được PDF không?</dt>
+            <dd class="mt-2 text-muted">
+              Có. File PDF xuất ra là text thật, không phải ảnh, nên phần mềm ATS
+              của nhà tuyển dụng đọc và lọc từ khóa được bình thường.
+            </dd>
+          </div>
+          <div class="card">
+            <dt class="text-lg font-bold">Tôi có thể làm bao nhiêu CV?</dt>
+            <dd class="mt-2 text-muted">
+              Gói miễn phí lưu 1 CV đang hoạt động. Gói Pro không giới hạn số CV —
+              hữu ích khi bạn muốn có phiên bản riêng cho từng vị trí ứng tuyển.
+            </dd>
+          </div>
+          <div class="card">
+            <dt class="text-lg font-bold">Tôi phải điền những gì để CV đạt chuẩn?</dt>
+            <dd class="mt-2 text-muted">
+              Ít nhất: họ tên, email, số điện thoại, trình độ học vấn, 3–5 kỹ năng
+              và mục tiêu nghề nghiệp 1–2 câu. Nếu chưa có kinh nghiệm, điền dự án
+              môn học hoặc hoạt động ngoại khoá.
+            </dd>
+          </div>
+          <div class="card">
+            <dt class="text-lg font-bold">Dữ liệu của tôi có được lưu không?</dt>
+            <dd class="mt-2 text-muted">
+              Có. Dữ liệu được lưu vào tài khoản của bạn và mã hoá khi truyền tải.
+              Bạn có thể chỉnh sửa CV bất cứ lúc nào và xuất lại PDF mà không mất
+              phí thêm.
+            </dd>
+          </div>
+          <div class="card">
+            <dt class="text-lg font-bold">Hủy gói Pro có mất phí không?</dt>
+            <dd class="mt-2 text-muted">
+              Không mất phí hủy. Sau khi hủy, bạn vẫn dùng được đến hết chu kỳ
+              đã thanh toán. Sau đó tài khoản về gói miễn phí, dữ liệu CV
+              được giữ nguyên.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 10. CTA ===== -->
+    <section id="cta" class="mx-auto w-full max-w-6xl px-5 py-12 lg:py-28" aria-labelledby="cta-title">
+      <div class="rounded-card bg-brand-600 px-8 py-16 text-center">
+        <p class="eyebrow text-brand-100">Bắt đầu ngay</p>
+        <h2 id="cta-title" class="mt-4 text-3xl font-extrabold sm:text-4xl text-white">
+          Cài đặt mất 10 phút. CV xong trong buổi sáng.
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg text-brand-100">
+          Không cần thẻ ngân hàng để bắt đầu. Gói miễn phí có đủ để bạn làm xong CV
+          và gửi đến nhà tuyển dụng đầu tiên.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="#bang-gia"
+            class="inline-flex items-center justify-center h-12 px-6 py-3 rounded-btn bg-white text-brand-600 font-semibold hover:bg-brand-50 transition-colors">
+            Tạo CV miễn phí
+          </a>
+          <a href="#mau-cv"
+            class="inline-flex items-center justify-center h-12 px-6 py-3 rounded-btn border border-white text-white font-semibold hover:bg-brand-700 transition-colors">
+            Xem mẫu CV trước
+          </a>
+        </div>
+        <p class="mt-6 text-sm text-brand-100">
+          Hơn 2.400 sinh viên và người đi làm đã tạo CV trong tháng này.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BUỔI 4 · Bài khởi động — nút lên đầu trang, hiện sau khi cuộn quá 400px -->
   <button type="button" id="nut-len-dau" class="to-top" aria-label="Lên đầu trang">
-    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
       <path d="M12 19V5M5 12l7-7 7 7" />
     </svg>
   </button>
-    <script type="module" src="./js/main.js"></script>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>
