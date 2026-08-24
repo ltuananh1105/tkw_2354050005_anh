@@ -7,7 +7,6 @@
   <title>Liên Hệ & Hỗ Trợ | Create CV</title>
   <meta name="description" content="Liên hệ đội ngũ hỗ trợ Create CV. Giải đáp thắc mắc về mẫu CV, gói tài khoản và hướng dẫn xuất PDF chuẩn ATS.">
 
-  <!-- Script chống nháy trắng (FOUC) khi tải chế độ tối -->
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -36,7 +35,6 @@
     Bỏ qua đến nội dung chính
   </a>
 
-  <!-- ===== NAVBAR ===== -->
   <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
       <a href="./index.html" class="flex items-center gap-2.5">
@@ -84,7 +82,6 @@
       </div>
     </nav>
 
-    <!-- Mobile menu -->
     <div id="nav-mobile" class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden">
       <ul class="flex flex-col gap-1 text-base font-medium">
         <li><a href="./index.html#mau-cv" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Mẫu CV</a></li>
@@ -98,7 +95,6 @@
 
   <main id="main">
 
-    <!-- ===== HERO CONTACT ===== -->
     <section class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
       aria-labelledby="contact-hero-title">
       <p class="eyebrow">Hỗ trợ 24/7</p>
@@ -110,12 +106,10 @@
       </p>
     </section>
 
-    <!-- ===== SECTION FORM & INFO ===== -->
     <section class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="form-section-title">
       <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <h2 id="form-section-title" class="sr-only">Biểu mẫu liên hệ và thông tin văn phòng</h2>
 
-        <!-- Form liên hệ (Chiếm 7 cột desktop, hỗ trợ Tab navigation đầy đủ) -->
         <div class="card flex flex-col gap-6 lg:col-span-7">
           <div class="flex flex-col gap-1">
             <h3 class="text-2xl font-bold">Gửi tin nhắn cho chúng tôi</h3>
@@ -123,7 +117,6 @@
           </div>
 
           <form action="#" method="POST" class="flex flex-col gap-5" novalidate>
-            <!-- Họ và tên -->
             <div class="form-group">
               <label for="fullname" class="text-sm font-semibold text-ink">
                 Họ và tên <span class="text-brand-600" aria-hidden="true">*</span>
@@ -134,7 +127,6 @@
                 autocomplete="name" />
             </div>
 
-            <!-- Email & Điện thoại -->
             <div class="grid gap-5 sm:grid-cols-2">
               <div class="form-group">
                 <label for="email" class="text-sm font-semibold text-ink">
@@ -157,7 +149,6 @@
               </div>
             </div>
 
-            <!-- Chủ đề cần hỗ trợ -->
             <div class="form-group">
               <label for="topic" class="text-sm font-semibold text-ink">
                 Chủ đề cần hỗ trợ <span class="text-brand-600" aria-hidden="true">*</span>
@@ -172,7 +163,6 @@
               </select>
             </div>
 
-            <!-- Nội dung tin nhắn -->
             <div class="form-group">
               <label for="message" class="text-sm font-semibold text-ink">
                 Nội dung tin nhắn <span class="text-brand-600" aria-hidden="true">*</span>
@@ -182,14 +172,12 @@
                 placeholder="Mô tả chi tiết câu hỏi hoặc vấn đề bạn gặp phải..."></textarea>
             </div>
 
-            <!-- Nút gửi -->
             <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto self-start">
               Gửi yêu cầu hỗ trợ
             </button>
           </form>
         </div>
 
-        <!-- Cột thông tin liên hệ -->
         <div class="flex flex-col gap-6 lg:col-span-5">
           <div class="card flex flex-col gap-6">
             <h3 class="text-xl font-bold">Thông tin liên hệ trực tiếp</h3>
@@ -225,7 +213,6 @@
             </dl>
           </div>
 
-          <!-- Card thông báo hỗ trợ sinh viên -->
           <div class="card bg-brand-50 border-brand-100 flex flex-col gap-3">
             <span class="badge bg-brand-600 text-white self-start">Ưu đãi sinh viên</span>
             <h4 class="font-bold text-brand-900">Dành riêng cho các trường Đại học</h4>
@@ -240,7 +227,6 @@
 
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="border-t border-line bg-surface-alt">
     <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
       <div class="flex flex-col gap-2">

@@ -11,10 +11,9 @@ export function initTestimonialSlider() {
 
   let currentIndex = 0;
 
-  // Tạo các dot indicators nếu có container
   let dots = [];
   if (dotsContainer) {
-    dotsContainer.textContent = ''; // Xóa sạch an toàn
+    dotsContainer.textContent = '';
     slides.forEach((_, idx) => {
       const dot = document.createElement('button');
       dot.type = 'button';
@@ -42,7 +41,6 @@ export function initTestimonialSlider() {
       }
     });
 
-    // Cập nhật dots
     dots.forEach((dot, idx) => {
       const isActive = idx === currentIndex;
       dot.classList.toggle('bg-brand-600', isActive);
@@ -66,7 +64,6 @@ export function initTestimonialSlider() {
     nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
   }
 
-  // Điều khiển bằng phím mũi tên khi focus vào vùng slider
   slider.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
@@ -77,6 +74,5 @@ export function initTestimonialSlider() {
     }
   });
 
-  // Khởi tạo ban đầu
   updateSlideState();
 }

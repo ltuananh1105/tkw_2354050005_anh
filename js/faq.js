@@ -28,12 +28,10 @@ export function initFaq() {
     trigger.addEventListener('click', () => {
       const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
 
-      // Đóng các mục khác (Mỗi lúc chỉ mở đúng 1 mục)
       if (!isExpanded) {
         closeAllExcept(item);
       }
 
-      // Đổi trạng thái mục hiện tại
       const nextState = !isExpanded;
       trigger.setAttribute('aria-expanded', String(nextState));
       content.classList.toggle('hidden', !nextState);
@@ -43,7 +41,6 @@ export function initFaq() {
     });
   });
 
-  // Điều hướng bằng bàn phím (ArrowUp, ArrowDown, Home, End)
   triggers.forEach((trigger, index) => {
     trigger.addEventListener('keydown', (e) => {
       let targetIndex = -1;

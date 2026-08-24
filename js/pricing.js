@@ -4,7 +4,6 @@ export function initPricingToggle() {
 
   const priceFormatter = new Intl.NumberFormat('vi-VN');
 
-  // Cấu hình giá
   const plans = [
     {
       id: 'price-free',
@@ -14,19 +13,18 @@ export function initPricingToggle() {
     {
       id: 'price-pro',
       monthly: 49000,
-      yearly: 39000, // Tiết kiệm 20% khi trả theo năm
+      yearly: 39000,
     },
     {
       id: 'price-team',
       monthly: 99000,
-      yearly: 79000, // Tiết kiệm 20% khi trả theo năm
+      yearly: 79000,
     },
   ];
 
   function updatePrices(isYearly) {
     toggleBtn.setAttribute('aria-checked', String(isYearly));
 
-    // Cập nhật trạng thái visual của toggle switch
     const switchThumb = toggleBtn.querySelector('.toggle-thumb');
     if (switchThumb) {
       switchThumb.classList.toggle('translate-x-6', isYearly);
@@ -41,7 +39,6 @@ export function initPricingToggle() {
       yearLabel.classList.toggle('font-bold', isYearly);
     }
 
-    // Cập nhật giá từng gói bằng Intl.NumberFormat('vi-VN')
     plans.forEach((plan) => {
       const priceEl = document.getElementById(plan.id);
       if (!priceEl) return;
@@ -49,7 +46,6 @@ export function initPricingToggle() {
       const amount = isYearly ? plan.yearly : plan.monthly;
       const formatted = priceFormatter.format(amount);
 
-      // Cập nhật text an toàn
       const unitSpan = priceEl.querySelector('.price-unit');
       priceEl.firstChild.textContent = `${formatted} đ`;
       if (unitSpan) {
@@ -58,10 +54,8 @@ export function initPricingToggle() {
     });
   }
 
-  // Khởi tạo ban đầu (Mặc định: Theo tháng)
   updatePrices(false);
 
-  // Lắng nghe sự kiện click & bàn phím (Space / Enter)
   toggleBtn.addEventListener('click', () => {
     const isCurrentlyYearly = toggleBtn.getAttribute('aria-checked') === 'true';
     updatePrices(!isCurrentlyYearly);

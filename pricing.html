@@ -7,7 +7,6 @@
   <title>Bảng Giá Dịch Vụ | Create CV</title>
   <meta name="description" content="Chọn gói dịch vụ Create CV phù hợp với nhu cầu của bạn. Miễn phí trọn đời hoặc nâng cấp gói Pro chỉ từ 49.000đ/tháng.">
 
-  <!-- Script chống nháy trắng (FOUC) khi tải chế độ tối -->
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -36,7 +35,6 @@
     Bỏ qua đến nội dung chính
   </a>
 
-  <!-- ===== NAVBAR ===== -->
   <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
       <a href="./index.html" class="flex items-center gap-2.5">
@@ -76,7 +74,7 @@
         <a href="#bang-gia-cards" class="btn btn-primary hidden lg:inline-flex">Bắt đầu ngay</a>
         <button type="button" class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
           aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg class="h-5 w-5 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -84,7 +82,6 @@
       </div>
     </nav>
 
-    <!-- Mobile menu -->
     <div id="nav-mobile" class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden">
       <ul class="flex flex-col gap-1 text-base font-medium">
         <li><a href="./index.html#mau-cv" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Mẫu CV</a></li>
@@ -98,7 +95,6 @@
 
   <main id="main">
 
-    <!-- ===== HERO PRICING ===== -->
     <section class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
       aria-labelledby="pricing-hero-title">
       <p class="eyebrow">Gói dịch vụ minh bạch</p>
@@ -109,7 +105,6 @@
         Bắt đầu miễn phí không cần thẻ tín dụng. Nâng cấp bất cứ lúc nào để mở khóa toàn bộ mẫu CV chuyên nghiệp và tính năng nâng cao.
       </p>
 
-      <!-- Toggle Tháng / Năm -->
       <div class="flex items-center justify-center gap-4 pt-4">
         <span id="label-monthly" class="text-sm font-bold text-brand-600 transition-colors">Thanh toán theo tháng</span>
         
@@ -126,14 +121,12 @@
       </div>
     </section>
 
-    <!-- ===== BẢNG GIÁ 3 THẺ ===== -->
     <section id="bang-gia-cards" class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="pricing-cards-title">
       <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24">
         <h2 id="pricing-cards-title" class="sr-only">Các gói bảng giá chi tiết</h2>
 
         <ul class="grid items-stretch gap-6 lg:grid-cols-3">
 
-          <!-- Gói Miễn phí -->
           <li class="card flex h-full flex-col justify-between gap-6">
             <div class="flex flex-col gap-6">
               <div class="flex flex-col gap-1">
@@ -154,7 +147,6 @@
             <a href="./contact.html" class="btn btn-ghost w-full">Đăng ký miễn phí</a>
           </li>
 
-          <!-- Gói Pro -->
           <li class="card relative flex h-full flex-col justify-between gap-6 border-brand-600 ring-2 ring-brand-600">
             <span class="badge absolute -top-3 left-6 bg-brand-600 text-white">Khuyên dùng</span>
             <div class="flex flex-col gap-6">
@@ -176,7 +168,6 @@
             <a href="./contact.html" class="btn btn-primary w-full">Nâng cấp Pro ngay</a>
           </li>
 
-          <!-- Gói Nhóm -->
           <li class="card flex h-full flex-col justify-between gap-6">
             <div class="flex flex-col gap-6">
               <div class="flex flex-col gap-1">
@@ -201,7 +192,6 @@
       </div>
     </section>
 
-    <!-- ===== BẢNG SO SÁNH TÍNH NĂNG CHI TIẾT ===== -->
     <section class="reveal-on-scroll mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24" aria-labelledby="compare-table-title">
       <div class="flex max-w-2xl flex-col gap-4">
         <p class="eyebrow">So sánh tính năng</p>
@@ -271,7 +261,6 @@
       </div>
     </section>
 
-    <!-- ===== FAQ PRICING (Accordion Single Open) ===== -->
     <section class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="faq-pricing-title">
       <div class="mx-auto flex w-full max-w-4xl flex-col gap-14 px-5 py-16 lg:py-24">
         <div class="flex max-w-2xl flex-col gap-4">
@@ -347,7 +336,6 @@
 
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="border-t border-line bg-surface-alt">
     <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
       <div class="flex flex-col gap-2">

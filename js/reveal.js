@@ -4,7 +4,6 @@ export function initScrollReveal() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Nếu người dùng chọn giảm chuyển động, hiển thị ngay lập tức
   if (reduceMotion) {
     elements.forEach((el) => el.classList.add('is-revealed'));
     return;
@@ -15,7 +14,7 @@ export function initScrollReveal() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-revealed');
-          obs.unobserve(entry.target); // Chỉ chạy một lần
+          obs.unobserve(entry.target);
         }
       });
     },

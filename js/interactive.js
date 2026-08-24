@@ -1,5 +1,3 @@
-// Bài tập về nhà Buổi 4: Tương tác tự chọn
-// 1. Animated Counter (Đếm số khi cuộn tới)
 export function initCounterAnimation() {
   const counters = document.querySelectorAll('[data-counter-target]');
   if (counters.length === 0) return;
@@ -16,13 +14,12 @@ export function initCounterAnimation() {
       return;
     }
 
-    const duration = 1500; // 1.5 giây
+    const duration = 1500;
     const startTime = performance.now();
 
     function step(currentTime) {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Easing out cubic
       const easeProgress = 1 - Math.pow(1 - progress, 3);
       const currentVal = Math.floor(easeProgress * target);
 
@@ -53,7 +50,6 @@ export function initCounterAnimation() {
   counters.forEach((c) => observer.observe(c));
 }
 
-// 2. Copy Mã Ưu Đãi với phản hồi trực quan
 export function initCopyPromo() {
   const copyBtns = document.querySelectorAll('[data-copy-promo]');
   if (copyBtns.length === 0) return;
@@ -74,7 +70,6 @@ export function initCopyPromo() {
           btn.classList.remove('bg-brand-700');
         }, 2000);
       } catch {
-        // Fallback nếu không được cấp quyền clipboard
         const input = document.createElement('input');
         input.value = code;
         document.body.appendChild(input);

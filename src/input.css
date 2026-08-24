@@ -66,62 +66,50 @@
 }
 
 @layer components {
-  /* 1. Section container */
   .section {
     @apply mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-14 px-5 py-16 lg:py-24;
   }
 
-  /* 2. Eyebrow */
   .eyebrow {
     @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
   }
 
-  /* 3. Button Base */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer;
   }
 
-  /* 4. Button Primary */
   .btn-primary {
     @apply bg-brand-600 text-white hover:bg-brand-700;
   }
 
-  /* 5. Button Ghost */
   .btn-ghost {
     @apply border border-line text-ink hover:bg-surface-alt;
   }
 
-  /* 6. Button Large */
   .btn-lg {
     @apply px-7 py-3.5 text-base;
   }
 
-  /* 7. Card */
   .card {
     @apply rounded-card border border-line bg-surface p-6 transition-colors;
   }
 
-  /* 8. Badge */
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-xs font-semibold;
   }
 
-  /* 9. Form Input */
   .form-input {
     @apply w-full rounded-btn border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-brand-600 focus:outline-2 focus:outline-brand-600;
   }
 
-  /* 10. Form Group */
   .form-group {
     @apply flex flex-col gap-2;
   }
 
-  /* 11. Feature title */
   .feature {
     @apply font-display text-lg font-bold text-ink;
   }
 
-  /* 12. Ticket */
   .ticket {
     @apply relative rounded-card border border-line bg-surface p-6 shadow-xl;
   }
@@ -138,7 +126,6 @@
     background-repeat: repeat-x;
   }
 
-  /* 13. Back to Top */
   .to-top {
     position: fixed;
     right: 24px;
@@ -156,7 +143,6 @@
     pointer-events: auto;
   }
 
-  /* 14. Scroll Reveal Animation */
   .reveal-on-scroll {
     opacity: 0;
     transform: translateY(24px);

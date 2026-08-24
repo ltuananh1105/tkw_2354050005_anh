@@ -14,13 +14,11 @@ export function initTheme() {
     });
   }
 
-  // Khởi tạo trạng thái ban đầu
   const savedTheme = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const initialDark = savedTheme ? savedTheme === 'dark' : prefersDark;
   applyTheme(initialDark);
 
-  // Lắng nghe click nút toggle
   themeToggleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const isCurrentlyDark = document.documentElement.classList.contains('dark');
