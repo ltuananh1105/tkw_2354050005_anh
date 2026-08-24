@@ -7,6 +7,19 @@
   <title>Bảng Giá Dịch Vụ | Create CV</title>
   <meta name="description" content="Chọn gói dịch vụ Create CV phù hợp với nhu cầu của bạn. Miễn phí trọn đời hoặc nâng cấp gói Pro chỉ từ 49.000đ/tháng.">
 
+  <!-- Script chống nháy trắng (FOUC) khi tải chế độ tối -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -24,7 +37,7 @@
   </a>
 
   <!-- ===== NAVBAR ===== -->
-  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
       <a href="./index.html" class="flex items-center gap-2.5">
         <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">CV</span>
@@ -86,7 +99,7 @@
   <main id="main">
 
     <!-- ===== HERO PRICING ===== -->
-    <section class="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
+    <section class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
       aria-labelledby="pricing-hero-title">
       <p class="eyebrow">Gói dịch vụ minh bạch</p>
       <h1 id="pricing-hero-title" class="font-display text-4xl font-black sm:text-5xl lg:text-6xl">
@@ -95,10 +108,26 @@
       <p class="max-w-2xl text-lg sm:text-xl text-muted">
         Bắt đầu miễn phí không cần thẻ tín dụng. Nâng cấp bất cứ lúc nào để mở khóa toàn bộ mẫu CV chuyên nghiệp và tính năng nâng cao.
       </p>
+
+      <!-- Toggle Tháng / Năm -->
+      <div class="flex items-center justify-center gap-4 pt-4">
+        <span id="label-monthly" class="text-sm font-bold text-brand-600 transition-colors">Thanh toán theo tháng</span>
+        
+        <button type="button" id="pricing-toggle" role="switch" aria-checked="false"
+          class="relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-line transition-colors duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-brand-600"
+          aria-label="Chuyển đổi gói thanh toán theo năm tiết kiệm 20%">
+          <span class="toggle-thumb pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out"></span>
+        </button>
+
+        <span id="label-yearly" class="flex items-center gap-1.5 text-sm font-medium text-muted transition-colors">
+          Thanh toán theo năm
+          <span class="badge bg-accent-500 text-white text-xs">Tiết kiệm 20%</span>
+        </span>
+      </div>
     </section>
 
     <!-- ===== BẢNG GIÁ 3 THẺ ===== -->
-    <section id="bang-gia-cards" class="border-y border-line bg-surface-alt" aria-labelledby="pricing-cards-title">
+    <section id="bang-gia-cards" class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="pricing-cards-title">
       <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24">
         <h2 id="pricing-cards-title" class="sr-only">Các gói bảng giá chi tiết</h2>
 
@@ -111,8 +140,8 @@
                 <h3 class="text-xl font-bold">Miễn phí</h3>
                 <p class="text-sm text-muted">Đủ để tạo 1 CV hoàn chỉnh cho kỳ thực tập.</p>
               </div>
-              <p class="text-4xl font-extrabold">
-                0 đ<span class="text-base font-normal text-muted">/tháng</span>
+              <p id="price-free" class="text-4xl font-extrabold text-ink">
+                0 đ<span class="price-unit text-base font-normal text-muted">/tháng</span>
               </p>
               <ul class="flex flex-col gap-2 text-sm">
                 <li class="flex gap-2"><span class="font-bold text-brand-600" aria-hidden="true">✓</span>1 CV lưu trữ online</li>
@@ -133,8 +162,8 @@
                 <h3 class="text-xl font-bold">Pro</h3>
                 <p class="text-sm text-muted">Dành cho ứng viên tìm việc chuyên nghiệp.</p>
               </div>
-              <p class="text-4xl font-extrabold">
-                49.000 đ<span class="text-base font-normal text-muted">/tháng</span>
+              <p id="price-pro" class="text-4xl font-extrabold text-ink">
+                49.000 đ<span class="price-unit text-base font-normal text-muted">/tháng</span>
               </p>
               <ul class="flex flex-col gap-2 text-sm">
                 <li class="flex gap-2"><span class="font-bold text-brand-600" aria-hidden="true">✓</span>Không giới hạn số lượng CV</li>
@@ -154,8 +183,8 @@
                 <h3 class="text-xl font-bold">Nhóm & CLB</h3>
                 <p class="text-sm text-muted">Dành cho câu lạc bộ, lớp học hoặc trung tâm nghề.</p>
               </div>
-              <p class="text-4xl font-extrabold">
-                99.000 đ<span class="text-base font-normal text-muted">/tháng</span>
+              <p id="price-team" class="text-4xl font-extrabold text-ink">
+                99.000 đ<span class="price-unit text-base font-normal text-muted">/tháng</span>
               </p>
               <ul class="flex flex-col gap-2 text-sm">
                 <li class="flex gap-2"><span class="font-bold text-brand-600" aria-hidden="true">✓</span>Tối đa 10 tài khoản thành viên</li>
@@ -172,8 +201,8 @@
       </div>
     </section>
 
-    <!-- ===== BẢNG SO SÁNH TÍNH NĂNG CHI TIẾT (Responsive table) ===== -->
-    <section class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24" aria-labelledby="compare-table-title">
+    <!-- ===== BẢNG SO SÁNH TÍNH NĂNG CHI TIẾT ===== -->
+    <section class="reveal-on-scroll mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24" aria-labelledby="compare-table-title">
       <div class="flex max-w-2xl flex-col gap-4">
         <p class="eyebrow">So sánh tính năng</p>
         <h2 id="compare-table-title" class="text-3xl font-extrabold sm:text-4xl">
@@ -190,8 +219,8 @@
             <tr>
               <th scope="col" class="px-6 py-4">Tính năng</th>
               <th scope="col" class="px-6 py-4 text-center">Miễn phí</th>
-              <th scope="col" class="px-6 py-4 text-center text-brand-600">Pro (49k/tháng)</th>
-              <th scope="col" class="px-6 py-4 text-center">Nhóm (99k/tháng)</th>
+              <th scope="col" class="px-6 py-4 text-center text-brand-600">Pro</th>
+              <th scope="col" class="px-6 py-4 text-center">Nhóm</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-line text-ink">
@@ -242,41 +271,77 @@
       </div>
     </section>
 
-    <!-- ===== FAQ PRICING ===== -->
-    <section class="border-y border-line bg-surface-alt" aria-labelledby="faq-pricing-title">
-      <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24">
+    <!-- ===== FAQ PRICING (Accordion Single Open) ===== -->
+    <section class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="faq-pricing-title">
+      <div class="mx-auto flex w-full max-w-4xl flex-col gap-14 px-5 py-16 lg:py-24">
         <div class="flex max-w-2xl flex-col gap-4">
           <p class="eyebrow">Hỏi đáp về giá</p>
           <h2 id="faq-pricing-title" class="text-3xl font-extrabold sm:text-4xl">
             Thắc mắc về thanh toán và hủy gói.
           </h2>
         </div>
-        <dl class="grid gap-6 sm:grid-cols-2">
-          <div class="card flex flex-col gap-2">
-            <dt class="text-lg font-bold">Tôi có cần nhập thẻ ngân hàng để dùng thử không?</dt>
-            <dd class="text-muted">
+
+        <div class="flex flex-col gap-4" role="region" aria-label="Danh sách câu hỏi về bảng giá">
+          <div class="faq-item card flex flex-col">
+            <button type="button" id="faq-price-1" aria-controls="faq-price-ans-1" aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+              <span>Tôi có cần nhập thẻ ngân hàng để dùng thử không?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-price-ans-1" role="region" aria-labelledby="faq-price-1" class="faq-content hidden pt-3 text-muted leading-relaxed">
               Hoàn toàn không. Gói miễn phí mở sẵn ngay sau khi tạo tài khoản, không yêu cầu thẻ hay cam kết thanh toán.
-            </dd>
+            </div>
           </div>
-          <div class="card flex flex-col gap-2">
-            <dt class="text-lg font-bold">Tôi có thể hủy gói Pro bất cứ khi nào không?</dt>
-            <dd class="text-muted">
+
+          <div class="faq-item card flex flex-col">
+            <button type="button" id="faq-price-2" aria-controls="faq-price-ans-2" aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+              <span>Tôi có thể hủy gói Pro bất cứ khi nào không?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-price-ans-2" role="region" aria-labelledby="faq-price-2" class="faq-content hidden pt-3 text-muted leading-relaxed">
               Có. Bạn có thể nhấn hủy gói bất cứ lúc nào trong trang cài đặt tài khoản. Sau khi hủy, tài khoản vẫn dùng tính năng Pro đến hết chu kỳ đã thanh toán.
-            </dd>
+            </div>
           </div>
-          <div class="card flex flex-col gap-2">
-            <dt class="text-lg font-bold">Hỗ trợ những hình thức thanh toán nào?</dt>
-            <dd class="text-muted">
+
+          <div class="faq-item card flex flex-col">
+            <button type="button" id="faq-price-3" aria-controls="faq-price-ans-3" aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+              <span>Hỗ trợ những hình thức thanh toán nào?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-price-ans-3" role="region" aria-labelledby="faq-price-3" class="faq-content hidden pt-3 text-muted leading-relaxed">
               Chúng tôi hỗ trợ chuyển khoản ngân hàng qua mã VietQR, ví MoMo, ZaloPay và thẻ ATM/Visa/Mastercard nội địa.
-            </dd>
+            </div>
           </div>
-          <div class="card flex flex-col gap-2">
-            <dt class="text-lg font-bold">Có chính sách hoàn tiền không?</dt>
-            <dd class="text-muted">
+
+          <div class="faq-item card flex flex-col">
+            <button type="button" id="faq-price-4" aria-controls="faq-price-ans-4" aria-expanded="false"
+              class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+              <span>Có chính sách hoàn tiền không?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div id="faq-price-ans-4" role="region" aria-labelledby="faq-price-4" class="faq-content hidden pt-3 text-muted leading-relaxed">
               Nếu bạn không hài lòng trong vòng 7 ngày đầu tiên sau khi nâng cấp Pro, hãy gửi email cho chúng tôi để được hoàn lại 100% chi phí.
-            </dd>
+            </div>
           </div>
-        </dl>
+        </div>
       </div>
     </section>
 

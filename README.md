@@ -11,8 +11,28 @@
 ## 🌐 Các trang trong dự án
 
 1. **Trang chủ (`index.html`)**: Giới thiệu nền tảng với 10 section chuẩn Semantic HTML, Hero, Tính năng, Cách hoạt động (3 bước tuần tự), Mẫu CV, Cảm nhận người dùng (`<figure>`/`<blockquote>`), Bảng so sánh với Word, Bảng giá, FAQ và CTA.
-2. **Trang Bảng giá (`pricing.html`)**: Chi tiết 3 gói cước (Miễn phí, Pro, Nhóm), bảng đối chiếu tính năng nâng cao (responsive table không cuộn ngang trên mobile) và giải đáp thắc mắc thanh toán.
+2. **Trang Bảng giá (`pricing.html`)**: Chi tiết 3 gói cước (Miễn phí, Pro, Nhóm), công tắc chuyển đổi Tháng/Năm giảm 20%, bảng đối chiếu tính năng nâng cao và giải đáp thắc mắc thanh toán.
 3. **Trang Liên hệ & Hỗ trợ (`contact.html`)**: Biểu mẫu gửi câu hỏi hỗ trợ (Tab index chuẩn, label thật cho từng ô, focus rõ ràng) và thông tin hotline, email, địa chỉ văn phòng.
+
+---
+
+## ⚡ Các tính năng JavaScript (Buổi 4)
+
+1. **Menu mobile**: Có `aria-expanded`, đóng/mở mượt mà, hỗ trợ đóng nhanh bằng phím `ESC` và khi click ra ngoài.
+2. **Navbar trạng thái cuộn**: Sử dụng `IntersectionObserver` với phần tử mốc `#nav-sentinel` để tự động thêm hiệu ứng bóng đổ và viền khi người dùng cuộn trang.
+3. **Accordion FAQ (Single Open)**: Mỗi lúc chỉ mở đúng 1 mục câu hỏi, tự động thu gọn các mục khác, hỗ trợ điều hướng hoàn toàn bằng bàn phím (`ArrowUp`, `ArrowDown`, `Home`, `End`).
+4. **Dark Mode không nháy trắng**: Nhớ trạng thái qua `localStorage`, tự động phát hiện `prefers-color-scheme`, tích hợp script chặn FOUC ngay tại `<head>`.
+5. **Công tắc giá Tháng / Năm**: Tính toán và chuyển đổi số tiền tức thì, định dạng chuẩn tiền tệ Việt Nam bằng `new Intl.NumberFormat('vi-VN')`.
+6. **Slider cảm nhận tự viết**: Có thuộc tính `inert` và `aria-hidden` cho các slide đang ẩn để chống focus nhầm, hỗ trợ phím mũi tên `ArrowLeft` / `ArrowRight`.
+7. **Hiệu ứng cuộn lộ dần (Scroll Reveal)**: Tự động hiện mượt mà các khối nội dung khi cuộn tới bằng `IntersectionObserver`, tự động tắt khi người dùng bật `prefers-reduced-motion`.
+
+---
+
+## 💡 Tương tác tự chọn & Giá trị thực tế (Bài tập về nhà Buổi 4)
+
+- **1. Hiệu ứng đếm số tự động khi cuộn tới (`Animated Counter`)**: Giúp người dùng ngay lập tức nắm bắt và ấn tượng với các chỉ số đo lường độ tin cậy của nền tảng (15.000+ CV, 100% chuẩn ATS, 10 phút hoàn thành, 82% gọi phỏng vấn) thay vì đọc số liệu tĩnh khô khan.
+- **2. Nút sao chép mã ưu đãi sinh viên 1-click (`Copy Promo Code`)**: Giúp các bạn học sinh - sinh viên copy ngay mã giảm giá `SINHVIEN2026` với phản hồi trực quan "Đã sao chép! ✓", loại bỏ hoàn toàn thao tác gõ tay hoặc nhớ mã dễ sai sót khi thanh toán.
+- **3. Tôn trọng khả năng tiếp cận (`Accessibility & Reduced Motion`)**: Tất cả hiệu ứng đếm số và animation đều tự động hiển thị tĩnh ngay lập tức nếu trình duyệt kích hoạt chế độ giảm chuyển động, tránh gây khó chịu cho người dùng nhạy cảm thị giác.
 
 ---
 
@@ -42,17 +62,16 @@
 - `--font-display`: `"Montserrat", "Inter", system-ui, sans-serif`
 - `--font-body`: `"Inter", system-ui, sans-serif`
 
-### 3. Danh sách Components (`@layer components`)
+### 3. Cấu trúc Module JavaScript (`/js/`)
 
-1. `.section`: Container chuẩn responsive, padding nhịp nhàng giữa các màn hình.
-2. `.eyebrow`: Thẻ nhãn chữ hoa phong cách hiện đại.
-3. `.btn`, `.btn-primary`, `.btn-ghost`, `.btn-lg`: Hệ thống nút bấm đồng bộ, hỗ trợ focus và hover transition.
-4. `.card`: Khối nội dung có viền border và bo góc `rounded-card` (15px).
-5. `.badge`: Huy hiệu phân loại tròn trịa `rounded-pill`.
-6. `.form-group` & `.form-input`: Ô nhập liệu chuẩn accessibility, focus-visible với viền màu brand.
-7. `.feature`: Tiêu đề khối tính năng nổi bật.
-8. `.ticket`: Khối preview CV viền răng cưa thẩm mỹ.
-9. `.to-top`: Nút cuộn nhanh lên đầu trang tự động ẩn/hiện bằng `IntersectionObserver`.
+- `main.js`: File khởi tạo tổng, import và chạy các module.
+- `nav.js`: Xử lý menu mobile, trạng thái navbar cuộn và nút to-top.
+- `theme.js`: Chuyển đổi Dark / Light mode và đồng bộ localStorage.
+- `faq.js`: Accordion FAQ single-open với keyboard support.
+- `pricing.js`: Toggle tháng / năm với `Intl.NumberFormat('vi-VN')`.
+- `slider.js`: Slider cảm nhận có `inert` và chuyển slide.
+- `reveal.js`: Hiệu ứng cuộn lộ dần với IntersectionObserver.
+- `interactive.js`: Animated counter và copy voucher giảm giá.
 
 ---
 
@@ -72,11 +91,3 @@
    ```bash
    npm run build
    ```
-
----
-
-## 📸 So sánh Thiết kế (Figma vs Live Website)
-
-- **Đồng bộ Token**: Toàn bộ kích thước, khoảng cách và màu sắc trong Figma đã được chuyển đổi chính xác sang Tailwind v4 Theme Tokens.
-- **Tương thích Responsive**: Khớp hoàn toàn từ màn hình nhỏ nhất (360px) đến máy tính bàn (1440px+), không xảy ra hiện tượng tràn màn hình ngang.
-- **Dark Mode mượt mà**: Chuyển đổi một chạm, lưu trạng thái vào `localStorage` và tự động nhận diện chế độ hệ thống người dùng (`prefers-color-scheme`).

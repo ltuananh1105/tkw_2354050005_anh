@@ -7,6 +7,19 @@
   <title>Liên Hệ & Hỗ Trợ | Create CV</title>
   <meta name="description" content="Liên hệ đội ngũ hỗ trợ Create CV. Giải đáp thắc mắc về mẫu CV, gói tài khoản và hướng dẫn xuất PDF chuẩn ATS.">
 
+  <!-- Script chống nháy trắng (FOUC) khi tải chế độ tối -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -24,7 +37,7 @@
   </a>
 
   <!-- ===== NAVBAR ===== -->
-  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
       <a href="./index.html" class="flex items-center gap-2.5">
         <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">CV</span>
@@ -86,7 +99,7 @@
   <main id="main">
 
     <!-- ===== HERO CONTACT ===== -->
-    <section class="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
+    <section class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
       aria-labelledby="contact-hero-title">
       <p class="eyebrow">Hỗ trợ 24/7</p>
       <h1 id="contact-hero-title" class="font-display text-4xl font-black sm:text-5xl lg:text-6xl">
@@ -97,12 +110,12 @@
       </p>
     </section>
 
-    <!-- ===== SECTION FORM & INFO (2 cột responsive, Tab navigation chuẩn) ===== -->
-    <section class="border-y border-line bg-surface-alt" aria-labelledby="form-section-title">
+    <!-- ===== SECTION FORM & INFO ===== -->
+    <section class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="form-section-title">
       <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
         <h2 id="form-section-title" class="sr-only">Biểu mẫu liên hệ và thông tin văn phòng</h2>
 
-        <!-- Form liên hệ (Chiếm 7 cột desktop) -->
+        <!-- Form liên hệ (Chiếm 7 cột desktop, hỗ trợ Tab navigation đầy đủ) -->
         <div class="card flex flex-col gap-6 lg:col-span-7">
           <div class="flex flex-col gap-1">
             <h3 class="text-2xl font-bold">Gửi tin nhắn cho chúng tôi</h3>
@@ -121,7 +134,7 @@
                 autocomplete="name" />
             </div>
 
-            <!-- Email & Điện thoại (Grid 2 cột) -->
+            <!-- Email & Điện thoại -->
             <div class="grid gap-5 sm:grid-cols-2">
               <div class="form-group">
                 <label for="email" class="text-sm font-semibold text-ink">
@@ -176,7 +189,7 @@
           </form>
         </div>
 
-        <!-- Cột thông tin liên hệ (Chiếm 5 cột desktop) -->
+        <!-- Cột thông tin liên hệ -->
         <div class="flex flex-col gap-6 lg:col-span-5">
           <div class="card flex flex-col gap-6">
             <h3 class="text-xl font-bold">Thông tin liên hệ trực tiếp</h3>

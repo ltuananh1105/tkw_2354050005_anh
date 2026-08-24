@@ -8,6 +8,19 @@
   <meta name="description"
     content="Tạo CV chuyên nghiệp trong 10 phút. Chọn mẫu, nhập thông tin, xuất PDF — không cần biết thiết kế, không cần thẻ ngân hàng.">
 
+  <!-- Script chống nháy trắng (FOUC) khi tải chế độ tối -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -18,7 +31,7 @@
 </head>
 
 <body>
-  <!-- Mốc theo dõi cuộn trang -->
+  <!-- Mốc theo dõi cuộn trang dùng cho IntersectionObserver của Navbar & To-top -->
   <div id="nav-sentinel" aria-hidden="true" class="h-px w-full"></div>
 
   <a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
@@ -26,10 +39,11 @@
   </a>
 
   <!-- ===== NAVBAR ===== -->
-  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
       <a href="./index.html" class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">CV</span>
+        <span
+          class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">CV</span>
         <span class="font-display text-xl font-extrabold">Create CV</span>
       </a>
 
@@ -41,7 +55,7 @@
       </ul>
 
       <div class="flex items-center gap-2">
-        <!-- Nút chuyển đổi Dark Mode -->
+        <!-- Nút chuyển đổi Dark Mode (Tính năng 4) -->
         <button type="button" data-theme-toggle
           class="grid h-10 w-10 place-items-center rounded-pill border border-line text-ink hover:bg-surface-alt transition-colors"
           aria-label="Chuyển đổi giao diện sáng/tối">
@@ -64,6 +78,7 @@
         </button>
 
         <a href="./pricing.html" class="btn btn-primary hidden lg:inline-flex">Dùng thử 30 ngày</a>
+        <!-- Nút Menu Mobile (Tính năng 1) -->
         <button type="button" class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
           aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -89,7 +104,8 @@
   <main id="main">
 
     <!-- ===== 1. HERO ===== -->
-    <section id="hero" class="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24"
+    <section id="hero"
+      class="reveal-on-scroll mx-auto grid w-full max-w-7xl items-center gap-14 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24"
       aria-labelledby="hero-title">
 
       <div class="flex max-w-3xl flex-col gap-8">
@@ -108,7 +124,7 @@
           </p>
         </div>
 
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-4">
           <div class="flex flex-wrap gap-3">
             <a href="./pricing.html" class="btn btn-primary btn-lg">
               Dùng thử 30 ngày
@@ -116,6 +132,16 @@
             <a href="#cach-hoat-dong" class="btn btn-ghost btn-lg">
               Xem cách hoạt động
             </a>
+          </div>
+
+          <!-- Voucher khuyến mãi (Bài tập về nhà Buổi 4: Copy Voucher) -->
+          <div class="flex flex-wrap items-center gap-2 rounded-card border border-brand-100 bg-brand-50/50 p-3 text-sm">
+            <span class="font-semibold text-brand-900">Mã giảm 20% sinh viên:</span>
+            <code class="rounded bg-brand-100 px-2 py-0.5 font-mono font-bold text-brand-700">SINHVIEN2026</code>
+            <button type="button" data-copy-promo="SINHVIEN2026"
+              class="btn btn-primary py-1 px-3 text-xs" aria-label="Sao chép mã giảm giá">
+              Sao chép mã
+            </button>
           </div>
 
           <p class="text-sm text-muted">
@@ -166,33 +192,47 @@
       </div>
     </section>
 
-    <!-- ===== 2. SỐ LIỆU & ĐỐI TƯỢNG ===== -->
-    <section id="doi-tuong" class="border-y border-line bg-surface-alt" aria-labelledby="doitac-title">
+    <!-- ===== 2. SỐ LIỆU ĐỘNG (Bài tập về nhà: Animated Counter) ===== -->
+    <section id="doi-tuong" class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="doitac-title">
       <div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-12">
         <h2 id="doitac-title" class="text-center text-sm font-medium text-muted">
           Phù hợp với những người đang chuẩn bị bước tiếp theo trong sự nghiệp
         </h2>
 
+        <!-- Số liệu chạy hiệu ứng đếm số khi cuộn tới -->
         <dl class="grid grid-cols-2 gap-6 text-center md:grid-cols-4">
           <div class="flex flex-col gap-1">
-            <dd class="font-display text-3xl font-extrabold text-brand-600">15.000+</dd>
+            <dd class="font-display text-3xl font-extrabold text-brand-600"
+              data-counter-target="15000" data-counter-suffix="+">
+              15.000+
+            </dd>
             <dt class="text-sm text-muted">CV đã tạo</dt>
           </div>
           <div class="flex flex-col gap-1">
-            <dd class="font-display text-3xl font-extrabold text-brand-600">100%</dd>
+            <dd class="font-display text-3xl font-extrabold text-brand-600"
+              data-counter-target="100" data-counter-suffix="%">
+              100%
+            </dd>
             <dt class="text-sm text-muted">Chuẩn đọc ATS</dt>
           </div>
           <div class="flex flex-col gap-1">
-            <dd class="font-display text-3xl font-extrabold text-brand-600">10 phút</dd>
+            <dd class="font-display text-3xl font-extrabold text-brand-600"
+              data-counter-target="10" data-counter-suffix=" phút">
+              10 phút
+            </dd>
             <dt class="text-sm text-muted">Thời gian hoàn thành</dt>
           </div>
           <div class="flex flex-col gap-1">
-            <dd class="font-display text-3xl font-extrabold text-brand-600">82%</dd>
+            <dd class="font-display text-3xl font-extrabold text-brand-600"
+              data-counter-target="82" data-counter-suffix="%">
+              82%
+            </dd>
             <dt class="text-sm text-muted">Được gọi phỏng vấn</dt>
           </div>
         </dl>
 
-        <ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 font-display text-base font-bold text-muted">
+        <ul
+          class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 font-display text-base font-bold text-muted">
           <li>Sinh viên chuẩn bị thực tập</li>
           <li>Người mới tốt nghiệp</li>
           <li>Người đang chuyển việc</li>
@@ -202,7 +242,7 @@
     </section>
 
     <!-- ===== 3. TÍNH NĂNG ===== -->
-    <section id="tinh-nang" class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24"
+    <section id="tinh-nang" class="reveal-on-scroll mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24"
       aria-labelledby="tinh-nang-title">
 
       <div class="flex max-w-2xl flex-col gap-4">
@@ -243,7 +283,7 @@
     </section>
 
     <!-- ===== 4. CÁCH HOẠT ĐỘNG ===== -->
-    <section id="cach-hoat-dong" class="border-y border-line bg-surface-alt" aria-labelledby="cach-title">
+    <section id="cach-hoat-dong" class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="cach-title">
       <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24">
         <div class="flex max-w-2xl flex-col gap-4">
           <p class="eyebrow">Cách hoạt động</p>
@@ -284,7 +324,8 @@
     </section>
 
     <!-- ===== 5. MẪU CV ===== -->
-    <section id="mau-cv" class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24" aria-labelledby="mau-cv-title">
+    <section id="mau-cv" class="reveal-on-scroll mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24"
+      aria-labelledby="mau-cv-title">
       <div class="flex max-w-2xl flex-col gap-4">
         <p class="eyebrow">Mẫu CV</p>
         <h2 id="mau-cv-title" class="text-3xl font-extrabold sm:text-4xl">
@@ -331,10 +372,10 @@
       </ul>
     </section>
 
-    <!-- ===== 6. ĐÁNH GIÁ ===== -->
-    <section id="danh-gia" class="border-y border-line bg-surface-alt" aria-labelledby="danh-gia-title">
-      <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24">
-        <div class="flex max-w-2xl flex-col gap-4">
+    <!-- ===== 6. ĐÁNH GIÁ (Tính năng 6: Testimonials Slider tự viết với inert) ===== -->
+    <section id="danh-gia" class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="danh-gia-title">
+      <div class="mx-auto flex w-full max-w-4xl flex-col gap-10 px-5 py-16 lg:py-24">
+        <div class="flex flex-col items-center gap-4 text-center">
           <p class="eyebrow">Đánh giá từ người dùng</p>
           <h2 id="danh-gia-title" class="text-3xl font-extrabold sm:text-4xl">
             Người thật. Kết quả thật.
@@ -343,60 +384,101 @@
             Những trải nghiệm thực tế từ các bạn ứng viên đã tìm được việc làm nhờ Create CV.
           </p>
         </div>
-        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <li class="card flex flex-col">
-            <figure class="flex h-full flex-col justify-between gap-6">
-              <blockquote class="text-base leading-relaxed text-ink">
+
+        <!-- Slider container -->
+        <div id="testimonial-slider" class="relative overflow-hidden rounded-card" tabindex="0"
+          aria-label="Thanh trượt đánh giá người dùng, dùng phím mũi tên trái/phải để chuyển">
+          
+          <!-- Slide 1 -->
+          <div class="testimonial-slide card">
+            <figure class="flex flex-col gap-6">
+              <blockquote class="text-lg sm:text-xl font-medium leading-relaxed text-ink">
                 "Tôi làm xong CV trong 25 phút, gửi 3 công ty và được gọi phỏng vấn
                 trong vòng một tuần. Trước đó tôi mất 3 ngày tự làm bằng Word mà
                 vẫn không đẹp."
               </blockquote>
               <figcaption class="flex flex-col gap-1 border-t border-line pt-4">
-                <cite class="font-semibold not-italic text-ink">Trần Minh Khoa</cite>
+                <cite class="font-bold not-italic text-ink text-base">Trần Minh Khoa</cite>
                 <span class="text-sm text-muted">Sinh viên năm 4, Đại học Bách Khoa TP.HCM</span>
               </figcaption>
             </figure>
-          </li>
-          <li class="card flex flex-col">
-            <figure class="flex h-full flex-col justify-between gap-6">
-              <blockquote class="text-base leading-relaxed text-ink">
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide card hidden" inert aria-hidden="true">
+            <figure class="flex flex-col gap-6">
+              <blockquote class="text-lg sm:text-xl font-medium leading-relaxed text-ink">
                 "Tôi đang chuyển từ kế toán sang data analyst. Mẫu Career Change giúp
                 tôi sắp xếp lại kinh nghiệm theo hướng phân tích số liệu — nhà tuyển
                 dụng hiểu ngay tôi có thể làm gì."
               </blockquote>
               <figcaption class="flex flex-col gap-1 border-t border-line pt-4">
-                <cite class="font-semibold not-italic text-ink">Nguyễn Thị Lan Anh</cite>
+                <cite class="font-bold not-italic text-ink text-base">Nguyễn Thị Lan Anh</cite>
                 <span class="text-sm text-muted">Chuyển ngành sau 4 năm làm kế toán</span>
               </figcaption>
             </figure>
-          </li>
-          <li class="card flex flex-col">
-            <figure class="flex h-full flex-col justify-between gap-6">
-              <blockquote class="text-base leading-relaxed text-ink">
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide card hidden" inert aria-hidden="true">
+            <figure class="flex flex-col gap-6">
+              <blockquote class="text-lg sm:text-xl font-medium leading-relaxed text-ink">
                 "HR xem CV hay hỏi tôi dùng công cụ gì. Bố cục rõ, không bị lộn xộn
-                khi in ra. Tôi đã giới thiệu cho cả nhóm 7 người trong lớp."
+                khi in ra. Tôi đã giới thiệu cho cả nhóm 7 người trong lớp cùng dùng."
               </blockquote>
               <figcaption class="flex flex-col gap-1 border-t border-line pt-4">
-                <cite class="font-semibold not-italic text-ink">Phạm Đức Anh</cite>
+                <cite class="font-bold not-italic text-ink text-base">Phạm Đức Anh</cite>
                 <span class="text-sm text-muted">Frontend Intern tại FPT Software</span>
               </figcaption>
             </figure>
-          </li>
-        </ul>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="flex items-center justify-between">
+          <button type="button" id="slider-prev" class="btn btn-ghost px-4 py-2" aria-label="Xem đánh giá trước">
+            ← Trước
+          </button>
+
+          <!-- Dots indicators -->
+          <div id="slider-dots" class="flex items-center gap-2" aria-label="Các trang đánh giá"></div>
+
+          <button type="button" id="slider-next" class="btn btn-ghost px-4 py-2" aria-label="Xem đánh giá tiếp theo">
+            Tiếp theo →
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ===== 7. BẢNG GIÁ ===== -->
-    <section id="bang-gia" class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24" aria-labelledby="bang-gia-title">
-      <div class="flex max-w-2xl flex-col gap-4">
+    <!-- ===== 7. BẢNG GIÁ (Tính năng 5: Công tắc Tháng/Năm với Intl.NumberFormat) ===== -->
+    <section id="bang-gia" class="reveal-on-scroll mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24"
+      aria-labelledby="bang-gia-title">
+      <div class="flex flex-col items-center gap-6 text-center">
         <p class="eyebrow">Bảng giá</p>
         <h2 id="bang-gia-title" class="text-3xl font-extrabold sm:text-4xl">
-          Trả theo tháng. Hủy bất cứ lúc nào.
+          Trả theo tháng hoặc năm. Hủy bất cứ lúc nào.
         </h2>
-        <p class="text-lg text-muted">
-          Gói miễn phí đủ để làm 1 CV. Xem chi tiết tại <a href="./pricing.html" class="text-brand-600 underline font-semibold">trang Bảng giá</a>.
+        <p class="max-w-2xl text-lg text-muted">
+          Gói miễn phí đủ để làm 1 CV. Nâng cấp để mở khóa đầy đủ mẫu và tính năng xuất PDF không giới hạn.
         </p>
+
+        <!-- Toggle Tháng / Năm -->
+        <div class="flex items-center justify-center gap-4 pt-2">
+          <span id="label-monthly" class="text-sm font-bold text-brand-600 transition-colors">Thanh toán theo tháng</span>
+          
+          <button type="button" id="pricing-toggle" role="switch" aria-checked="false"
+            class="relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-line transition-colors duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-brand-600"
+            aria-label="Chuyển đổi gói thanh toán theo năm tiết kiệm 20%">
+            <span class="toggle-thumb pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out"></span>
+          </button>
+
+          <span id="label-yearly" class="flex items-center gap-1.5 text-sm font-medium text-muted transition-colors">
+            Thanh toán theo năm
+            <span class="badge bg-accent-500 text-white text-xs">Tiết kiệm 20%</span>
+          </span>
+        </div>
       </div>
+
       <ul class="grid items-stretch gap-6 lg:grid-cols-3">
 
         <!-- Gói Miễn phí -->
@@ -406,8 +488,8 @@
               <h3 class="text-xl font-bold">Miễn phí</h3>
               <p class="text-sm text-muted">Đủ để bắt đầu. Không cần thẻ.</p>
             </div>
-            <p class="text-4xl font-extrabold">
-              0 đ<span class="text-base font-normal text-muted">/tháng</span>
+            <p id="price-free" class="text-4xl font-extrabold text-ink">
+              0 đ<span class="price-unit text-base font-normal text-muted">/tháng</span>
             </p>
             <ul class="flex flex-col gap-2 text-sm">
               <li class="flex gap-2"><span class="font-bold text-brand-600" aria-hidden="true">✓</span>1 CV đang hoạt động</li>
@@ -428,8 +510,8 @@
               <h3 class="text-xl font-bold">Pro</h3>
               <p class="text-sm text-muted">Cho người đang tìm việc nghiêm túc.</p>
             </div>
-            <p class="text-4xl font-extrabold">
-              49.000 đ<span class="text-base font-normal text-muted">/tháng</span>
+            <p id="price-pro" class="text-4xl font-extrabold text-ink">
+              49.000 đ<span class="price-unit text-base font-normal text-muted">/tháng</span>
             </p>
             <ul class="flex flex-col gap-2 text-sm">
               <li class="flex gap-2"><span class="font-bold text-brand-600" aria-hidden="true">✓</span>CV không giới hạn</li>
@@ -449,8 +531,8 @@
               <h3 class="text-xl font-bold">Nhóm</h3>
               <p class="text-sm text-muted">Cho câu lạc bộ, trung tâm hướng nghiệp.</p>
             </div>
-            <p class="text-4xl font-extrabold">
-              99.000 đ<span class="text-base font-normal text-muted">/tháng</span>
+            <p id="price-team" class="text-4xl font-extrabold text-ink">
+              99.000 đ<span class="price-unit text-base font-normal text-muted">/tháng</span>
             </p>
             <ul class="flex flex-col gap-2 text-sm">
               <li class="flex gap-2"><span class="font-bold text-brand-600" aria-hidden="true">✓</span>Tối đa 10 tài khoản thành viên</li>
@@ -467,7 +549,7 @@
     </section>
 
     <!-- ===== 8. SO SÁNH ===== -->
-    <section id="so-sanh" class="border-y border-line bg-surface-alt" aria-labelledby="so-sanh-title">
+    <section id="so-sanh" class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="so-sanh-title">
       <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24">
         <div class="flex max-w-2xl flex-col gap-4">
           <p class="eyebrow">So sánh</p>
@@ -526,68 +608,120 @@
       </div>
     </section>
 
-    <!-- ===== 9. CÂU HỎI THƯỜNG GẶP ===== -->
-    <section id="cau-hoi" class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-16 lg:py-24" aria-labelledby="cau-hoi-title">
+    <!-- ===== 9. CÂU HỎI THƯỜNG GẶP (Tính năng 3: Single-Open Accordion FAQ) ===== -->
+    <section id="cau-hoi" class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col gap-14 px-5 py-16 lg:py-24"
+      aria-labelledby="cau-hoi-title">
       <div class="flex max-w-2xl flex-col gap-4">
         <p class="eyebrow">Câu hỏi thường gặp</p>
         <h2 id="cau-hoi-title" class="text-3xl font-extrabold sm:text-4xl">
           Trả lời nhanh trước khi bạn bắt đầu.
         </h2>
         <p class="text-lg text-muted">
-          Mọi thắc mắc phổ biến về dịch vụ tạo CV và tài khoản.
+          Nhấp vào từng câu hỏi để xem câu trả lời chi tiết.
         </p>
       </div>
-      <dl class="grid gap-6 sm:grid-cols-2">
-        <div class="card flex flex-col gap-2">
-          <dt class="text-lg font-bold">CV xuất ra có watermark không?</dt>
-          <dd class="text-muted">
-            Không. Cả gói miễn phí lẫn gói Pro đều xuất PDF sạch,
-            không có logo hay chữ "Made with CreateCV" ở bất kỳ đâu trong file.
-          </dd>
+
+      <div class="flex flex-col gap-4" role="region" aria-label="Danh sách câu hỏi thường gặp">
+        <!-- Item 1 -->
+        <div class="faq-item card flex flex-col">
+          <button type="button" id="faq-btn-1" aria-controls="faq-ans-1" aria-expanded="false"
+            class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+            <span>CV xuất ra có watermark không?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faq-ans-1" role="region" aria-labelledby="faq-btn-1" class="faq-content hidden pt-3 text-muted leading-relaxed">
+            Không. Cả gói miễn phí lẫn gói Pro đều xuất PDF sạch, không có logo hay chữ "Made with CreateCV" ở bất kỳ đâu trong file.
+          </div>
         </div>
-        <div class="card flex flex-col gap-2">
-          <dt class="text-lg font-bold">Nhà tuyển dụng có đọc được PDF không?</dt>
-          <dd class="text-muted">
-            Có. File PDF xuất ra là text thật, không phải ảnh, nên phần mềm ATS
-            của nhà tuyển dụng đọc và lọc từ khóa được bình thường.
-          </dd>
+
+        <!-- Item 2 -->
+        <div class="faq-item card flex flex-col">
+          <button type="button" id="faq-btn-2" aria-controls="faq-ans-2" aria-expanded="false"
+            class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+            <span>Nhà tuyển dụng có đọc được PDF không?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faq-ans-2" role="region" aria-labelledby="faq-btn-2" class="faq-content hidden pt-3 text-muted leading-relaxed">
+            Có. File PDF xuất ra là text thật, không phải dạng hình ảnh scan, nên các phần mềm quét hồ sơ ATS tự động của nhà tuyển dụng lọc từ khóa được 100%.
+          </div>
         </div>
-        <div class="card flex flex-col gap-2">
-          <dt class="text-lg font-bold">Tôi có thể làm bao nhiêu CV?</dt>
-          <dd class="text-muted">
-            Gói miễn phí lưu 1 CV đang hoạt động. Gói Pro không giới hạn số CV —
-            hữu ích khi bạn muốn có phiên bản riêng cho từng vị trí ứng tuyển.
-          </dd>
+
+        <!-- Item 3 -->
+        <div class="faq-item card flex flex-col">
+          <button type="button" id="faq-btn-3" aria-controls="faq-ans-3" aria-expanded="false"
+            class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+            <span>Tôi có thể tạo bao nhiêu CV?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faq-ans-3" role="region" aria-labelledby="faq-btn-3" class="faq-content hidden pt-3 text-muted leading-relaxed">
+            Gói miễn phí lưu trữ 1 CV hoàn chỉnh. Gói Pro không giới hạn số lượng CV, giúp bạn lưu nhiều phiên bản khác nhau theo từng vị trí ứng tuyển.
+          </div>
         </div>
-        <div class="card flex flex-col gap-2">
-          <dt class="text-lg font-bold">Tôi phải điền những gì để CV đạt chuẩn?</dt>
-          <dd class="text-muted">
-            Ít nhất: họ tên, email, số điện thoại, trình độ học vấn, 3–5 kỹ năng
-            và mục tiêu nghề nghiệp 1–2 câu. Nếu chưa có kinh nghiệm, điền dự án
-            môn học hoặc hoạt động ngoại khoá.
-          </dd>
+
+        <!-- Item 4 -->
+        <div class="faq-item card flex flex-col">
+          <button type="button" id="faq-btn-4" aria-controls="faq-ans-4" aria-expanded="false"
+            class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+            <span>Tôi phải điền những gì để CV đạt chuẩn?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faq-ans-4" role="region" aria-labelledby="faq-btn-4" class="faq-content hidden pt-3 text-muted leading-relaxed">
+            Ít nhất gồm: họ tên, email, số điện thoại, trình độ học vấn, 3–5 kỹ năng chính và mục tiêu nghề nghiệp. Nếu chưa có kinh nghiệm, bạn hãy nêu các dự án môn học hoặc hoạt động ngoại khóa.
+          </div>
         </div>
-        <div class="card flex flex-col gap-2">
-          <dt class="text-lg font-bold">Dữ liệu của tôi có được lưu không?</dt>
-          <dd class="text-muted">
-            Có. Dữ liệu được lưu vào tài khoản của bạn và mã hoá khi truyền tải.
-            Bạn có thể chỉnh sửa CV bất cứ lúc nào và xuất lại PDF mà không mất
-            phí thêm.
-          </dd>
+
+        <!-- Item 5 -->
+        <div class="faq-item card flex flex-col">
+          <button type="button" id="faq-btn-5" aria-controls="faq-ans-5" aria-expanded="false"
+            class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+            <span>Dữ liệu của tôi có được lưu an toàn không?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faq-ans-5" role="region" aria-labelledby="faq-btn-5" class="faq-content hidden pt-3 text-muted leading-relaxed">
+            Có. Toàn bộ dữ liệu được lưu trên đám mây bảo mật và mã hóa HTTPS. Bạn có thể quay lại chỉnh sửa và xuất file PDF bất cứ lúc nào.
+          </div>
         </div>
-        <div class="card flex flex-col gap-2">
-          <dt class="text-lg font-bold">Hủy gói Pro có mất phí không?</dt>
-          <dd class="text-muted">
-            Không mất phí hủy. Sau khi hủy, bạn vẫn dùng được đến hết chu kỳ
-            đã thanh toán. Sau đó tài khoản về gói miễn phí, dữ liệu CV
-            được giữ nguyên.
-          </dd>
+
+        <!-- Item 6 -->
+        <div class="faq-item card flex flex-col">
+          <button type="button" id="faq-btn-6" aria-controls="faq-ans-6" aria-expanded="false"
+            class="faq-trigger flex w-full items-center justify-between gap-4 text-left font-bold text-lg text-ink cursor-pointer focus-visible:outline-none">
+            <span>Hủy gói Pro có mất thêm phí không?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 transition-transform duration-200 text-muted" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="faq-ans-6" role="region" aria-labelledby="faq-btn-6" class="faq-content hidden pt-3 text-muted leading-relaxed">
+            Không. Bạn có thể hủy gói bất kỳ lúc nào với 1 cú click trong cài đặt tài khoản. Quyền lợi Pro sẽ duy trì tới hết chu kỳ thanh toán hiện tại.
+          </div>
         </div>
-      </dl>
+      </div>
     </section>
 
     <!-- ===== 10. CTA ===== -->
-    <section id="cta" class="mx-auto w-full max-w-6xl px-5 py-16 lg:py-24" aria-labelledby="cta-title">
+    <section id="cta" class="reveal-on-scroll mx-auto w-full max-w-6xl px-5 py-16 lg:py-24" aria-labelledby="cta-title">
       <div class="rounded-card bg-brand-600 px-6 py-14 text-center sm:px-12 sm:py-16 flex flex-col items-center gap-6">
         <p class="eyebrow text-brand-100">Bắt đầu ngay</p>
         <h2 id="cta-title" class="text-3xl font-extrabold sm:text-4xl text-white">
@@ -620,7 +754,8 @@
     <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
       <div class="flex flex-col gap-2">
         <a href="./index.html" class="flex items-center gap-2.5">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 font-display text-base font-extrabold text-white">CV</span>
+          <span
+            class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 font-display text-base font-extrabold text-white">CV</span>
           <span class="font-display text-lg font-extrabold">Create CV</span>
         </a>
         <p class="text-sm text-muted">Nền tảng tạo CV chuẩn ATS dành cho sinh viên và người đi làm.</p>
@@ -637,7 +772,8 @@
   </footer>
 
   <!-- Nút lên đầu trang -->
-  <button type="button" id="nut-len-dau" class="to-top btn btn-primary p-3 rounded-full shadow-lg" aria-label="Lên đầu trang">
+  <button type="button" id="nut-len-dau" class="to-top btn btn-primary p-3 rounded-full shadow-lg"
+    aria-label="Lên đầu trang">
     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
       stroke-linejoin="round" aria-hidden="true">
       <path d="M12 19V5M5 12l7-7 7 7" />
