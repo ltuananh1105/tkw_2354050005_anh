@@ -37,3 +37,9 @@ Các tính năng JavaScript (Buổi 4)
 
 - `--font-display`: `"Montserrat", "Inter", system-ui, sans-serif`
 - `--font-body`: `"Inter", system-ui, sans-serif`
+
+## Nộp full project
+
+- Demo: https://ltuananh1105.github.io/tkw_2354050005_anh/
+- Repository: https://github.com/ltuananh1105/tkw_2354050005_anh
+- Branch: `full-project`
