@@ -1,260 +1,446 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liên Hệ & Hỗ Trợ | Create CV</title>
+    <meta
+      name="description"
+      content="Liên hệ đội ngũ hỗ trợ Create CV. Giải đáp thắc mắc về mẫu CV, gói tài khoản và hướng dẫn xuất PDF chuẩn ATS."
+    />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liên Hệ & Hỗ Trợ | Create CV</title>
-  <meta name="description" content="Liên hệ đội ngũ hỗ trợ Create CV. Giải đáp thắc mắc về mẫu CV, gói tài khoản và hướng dẫn xuất PDF chuẩn ATS.">
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script>
 
-  <script>
-    (function () {
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    })();
-  </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
 
-  <link rel="stylesheet" href="./dist/output.css">
-</head>
+  <body>
+    <div id="nav-sentinel" aria-hidden="true" class="h-px w-full"></div>
 
-<body>
-  <div id="nav-sentinel" aria-hidden="true" class="h-px w-full"></div>
+    <a
+      href="#main"
+      class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+    >
+      Bỏ qua đến nội dung chính
+    </a>
 
-  <a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
-    Bỏ qua đến nội dung chính
-  </a>
-
-  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
-      <a href="./index.html" class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">CV</span>
-        <span class="font-display text-xl font-extrabold">Create CV</span>
-      </a>
-
-      <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
-        <li><a href="./index.html#mau-cv" class="hover:text-brand-600">Mẫu CV</a></li>
-        <li><a href="./index.html#tinh-nang" class="hover:text-brand-600">Tính năng</a></li>
-        <li><a href="./pricing.html" class="hover:text-brand-600">Bảng giá</a></li>
-        <li><a href="./contact.html" class="text-brand-600 font-semibold">Liên hệ</a></li>
-      </ul>
-
-      <div class="flex items-center gap-2">
-        <button type="button" data-theme-toggle
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line text-ink hover:bg-surface-alt transition-colors"
-          aria-label="Chuyển đổi giao diện sáng/tối">
-          <svg class="h-5 w-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="h-5 w-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <a href="./pricing.html" class="btn btn-primary hidden lg:inline-flex">Dùng thử 30 ngày</a>
-        <button type="button" class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
-          aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <div id="nav-mobile" class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden">
-      <ul class="flex flex-col gap-1 text-base font-medium">
-        <li><a href="./index.html#mau-cv" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Mẫu CV</a></li>
-        <li><a href="./index.html#tinh-nang" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Tính năng</a></li>
-        <li><a href="./pricing.html" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Bảng giá</a></li>
-        <li><a href="./contact.html" class="block rounded-lg px-3 py-2.5 font-semibold text-brand-600 bg-surface-alt">Liên hệ</a></li>
-      </ul>
-      <a href="./pricing.html" class="btn btn-primary btn-lg mt-4 w-full">Dùng thử 30 ngày</a>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <section class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
-      aria-labelledby="contact-hero-title">
-      <p class="eyebrow">Hỗ trợ 24/7</p>
-      <h1 id="contact-hero-title" class="font-display text-4xl font-black sm:text-5xl lg:text-6xl">
-        Chúng tôi luôn sẵn sàng lắng nghe bạn.
-      </h1>
-      <p class="max-w-2xl text-lg sm:text-xl text-muted">
-        Cần tư vấn về mẫu CV, gặp sự cố khi xuất PDF hay muốn đăng ký gói Nhóm? Hãy gửi tin nhắn, chúng tôi sẽ phản hồi trong vòng 2 giờ.
-      </p>
-    </section>
-
-    <section class="reveal-on-scroll border-y border-line bg-surface-alt" aria-labelledby="form-section-title">
-      <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
-        <h2 id="form-section-title" class="sr-only">Biểu mẫu liên hệ và thông tin văn phòng</h2>
-
-        <div class="card flex flex-col gap-6 lg:col-span-7">
-          <div class="flex flex-col gap-1">
-            <h3 class="text-2xl font-bold">Gửi tin nhắn cho chúng tôi</h3>
-            <p class="text-sm text-muted">Điền thông tin vào các ô bên dưới. Các mục có dấu (*) là bắt buộc.</p>
-          </div>
-
-          <form action="#" method="POST" class="flex flex-col gap-5" novalidate>
-            <div class="form-group">
-              <label for="fullname" class="text-sm font-semibold text-ink">
-                Họ và tên <span class="text-brand-600" aria-hidden="true">*</span>
-              </label>
-              <input type="text" id="fullname" name="fullname" required
-                class="form-input"
-                placeholder="Ví dụ: Nguyễn Văn An"
-                autocomplete="name" />
-            </div>
-
-            <div class="grid gap-5 sm:grid-cols-2">
-              <div class="form-group">
-                <label for="email" class="text-sm font-semibold text-ink">
-                  Địa chỉ Email <span class="text-brand-600" aria-hidden="true">*</span>
-                </label>
-                <input type="email" id="email" name="email" required
-                  class="form-input"
-                  placeholder="name@example.com"
-                  autocomplete="email" />
-              </div>
-
-              <div class="form-group">
-                <label for="phone" class="text-sm font-semibold text-ink">
-                  Số điện thoại
-                </label>
-                <input type="tel" id="phone" name="phone"
-                  class="form-input"
-                  placeholder="0912 345 678"
-                  autocomplete="tel" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="topic" class="text-sm font-semibold text-ink">
-                Chủ đề cần hỗ trợ <span class="text-brand-600" aria-hidden="true">*</span>
-              </label>
-              <select id="topic" name="topic" required class="form-input">
-                <option value="">-- Chọn chủ đề --</option>
-                <option value="cv-advice">Tư vấn chọn mẫu CV phù hợp</option>
-                <option value="technical">Lỗi xuất PDF / Lỗi định dạng</option>
-                <option value="pricing">Thanh toán & Gói tài khoản Pro</option>
-                <option value="enterprise">Đăng ký gói Nhóm / Doanh nghiệp</option>
-                <option value="other">Góp ý tính năng mới</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="message" class="text-sm font-semibold text-ink">
-                Nội dung tin nhắn <span class="text-brand-600" aria-hidden="true">*</span>
-              </label>
-              <textarea id="message" name="message" rows="5" required
-                class="form-input resize-y"
-                placeholder="Mô tả chi tiết câu hỏi hoặc vấn đề bạn gặp phải..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto self-start">
-              Gửi yêu cầu hỗ trợ
-            </button>
-          </form>
-        </div>
-
-        <div class="flex flex-col gap-6 lg:col-span-5">
-          <div class="card flex flex-col gap-6">
-            <h3 class="text-xl font-bold">Thông tin liên hệ trực tiếp</h3>
-            
-            <dl class="flex flex-col gap-6 text-sm">
-              <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted">Email hỗ trợ kỹ thuật</dt>
-                <dd class="text-base font-bold text-brand-600">
-                  <a href="mailto:support@createcv.vn" class="hover:underline">support@createcv.vn</a>
-                </dd>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted">Hotline tư vấn</dt>
-                <dd class="text-base font-bold text-ink">
-                  <a href="tel:0901234567" class="hover:text-brand-600">0901 234 567 (8:00 – 21:00)</a>
-                </dd>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted">Địa chỉ văn phòng</dt>
-                <dd class="text-ink">
-                  Tầng 5, Tòa nhà Công nghệ, Khu Đô thị Đại học Quốc gia TP.HCM
-                </dd>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted">Thời gian cam kết phản hồi</dt>
-                <dd class="text-ink font-medium">
-                  Trong vòng 2 giờ làm việc qua Email hoặc Zalo Official.
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="card bg-brand-50 border-brand-100 flex flex-col gap-3">
-            <span class="badge bg-brand-600 text-white self-start">Ưu đãi sinh viên</span>
-            <h4 class="font-bold text-brand-900">Dành riêng cho các trường Đại học</h4>
-            <p class="text-sm text-brand-900 leading-relaxed">
-              Các Câu lạc bộ sinh viên và Đoàn khoa cần tài khoản Pro cho workshop hướng nghiệp xin vui lòng liên hệ trực tiếp qua email để nhận tài trợ 100%.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-line bg-surface-alt">
-    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between">
-      <div class="flex flex-col gap-2">
+    <header
+      class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur transition-all duration-200"
+    >
+      <nav
+        class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+        aria-label="Điều hướng chính"
+      >
         <a href="./index.html" class="flex items-center gap-2.5">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 font-display text-base font-extrabold text-white">CV</span>
-          <span class="font-display text-lg font-extrabold">Create CV</span>
+          <span
+            class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white"
+            >CV</span
+          >
+          <span class="font-display text-xl font-extrabold">Create CV</span>
         </a>
-        <p class="text-sm text-muted">Nền tảng tạo CV chuẩn ATS dành cho sinh viên và người đi làm.</p>
+
+        <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+          <li>
+            <a href="./index.html#mau-cv" class="hover:text-brand-600"
+              >Mẫu CV</a
+            >
+          </li>
+          <li>
+            <a href="./index.html#tinh-nang" class="hover:text-brand-600"
+              >Tính năng</a
+            >
+          </li>
+          <li>
+            <a href="./pricing.html" class="hover:text-brand-600">Bảng giá</a>
+          </li>
+          <li>
+            <a href="./contact.html" class="text-brand-600 font-semibold"
+              >Liên hệ</a
+            >
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-theme-toggle
+            class="grid h-10 w-10 place-items-center rounded-pill border border-line text-ink hover:bg-surface-alt transition-colors"
+            aria-label="Chuyển đổi giao diện sáng/tối"
+          >
+            <svg
+              class="h-5 w-5 block dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg
+              class="h-5 w-5 hidden dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <a href="./pricing.html" class="btn btn-primary hidden lg:inline-flex"
+            >Dùng thử 30 ngày</a
+          >
+          <button
+            type="button"
+            class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
+            aria-expanded="false"
+            aria-controls="nav-mobile"
+            aria-label="Mở menu"
+          >
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div
+        id="nav-mobile"
+        class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden"
+      >
+        <ul class="flex flex-col gap-1 text-base font-medium">
+          <li>
+            <a
+              href="./index.html#mau-cv"
+              class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+              >Mẫu CV</a
+            >
+          </li>
+          <li>
+            <a
+              href="./index.html#tinh-nang"
+              class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+              >Tính năng</a
+            >
+          </li>
+          <li>
+            <a
+              href="./pricing.html"
+              class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt"
+              >Bảng giá</a
+            >
+          </li>
+          <li>
+            <a
+              href="./contact.html"
+              class="block rounded-lg px-3 py-2.5 font-semibold text-brand-600 bg-surface-alt"
+              >Liên hệ</a
+            >
+          </li>
+        </ul>
+        <a href="./pricing.html" class="btn btn-primary btn-lg mt-4 w-full"
+          >Dùng thử 30 ngày</a
+        >
       </div>
-      <ul class="flex flex-wrap gap-6 text-sm font-medium text-muted">
-        <li><a href="./index.html" class="hover:text-brand-600">Trang chủ</a></li>
-        <li><a href="./pricing.html" class="hover:text-brand-600">Bảng giá</a></li>
-        <li><a href="./contact.html" class="hover:text-brand-600">Liên hệ & Hỗ trợ</a></li>
-      </ul>
-    </div>
-    <div class="border-t border-line px-5 py-4 text-center text-xs text-muted">
-      © 2026 Create CV. Bản quyền thuộc về đề tài Thực hành Thiết kế Web.
-    </div>
-  </footer>
+    </header>
 
-  <button type="button" id="nut-len-dau" class="to-top btn btn-primary p-3 rounded-full shadow-lg" aria-label="Lên đầu trang">
-    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  </button>
+    <main id="main">
+      <section
+        class="reveal-on-scroll mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-5 py-16 text-center lg:py-24"
+        aria-labelledby="contact-hero-title"
+      >
+        <p class="eyebrow">Hỗ trợ 24/7</p>
+        <h1
+          id="contact-hero-title"
+          class="font-display text-4xl font-black sm:text-5xl lg:text-6xl"
+        >
+          Chúng tôi luôn sẵn sàng lắng nghe bạn.
+        </h1>
+        <p class="max-w-2xl text-lg sm:text-xl text-muted">
+          Cần tư vấn về mẫu CV, gặp sự cố khi xuất PDF hay muốn đăng ký gói
+          Nhóm? Hãy gửi tin nhắn, chúng tôi sẽ phản hồi trong vòng 2 giờ.
+        </p>
+      </section>
 
-  <script type="module" src="./js/main.js"></script>
-</body>
+      <section
+        class="reveal-on-scroll border-y border-line bg-surface-alt"
+        aria-labelledby="form-section-title"
+      >
+        <div
+          class="mx-auto grid max-w-6xl gap-12 px-5 py-16 lg:grid-cols-12 lg:gap-14 lg:py-24"
+        >
+          <h2 id="form-section-title" class="sr-only">
+            Biểu mẫu liên hệ và thông tin văn phòng
+          </h2>
 
+          <div class="card flex flex-col gap-6 lg:col-span-7">
+            <div class="flex flex-col gap-1">
+              <h3 class="text-2xl font-bold">Gửi tin nhắn cho chúng tôi</h3>
+              <p class="text-sm text-muted">
+                Điền thông tin vào các ô bên dưới. Các mục có dấu (*) là bắt
+                buộc.
+              </p>
+            </div>
+
+            <form
+              action="#"
+              method="POST"
+              class="flex flex-col gap-5"
+              novalidate
+            >
+              <div class="form-group">
+                <label for="fullname" class="text-sm font-semibold text-ink">
+                  Họ và tên
+                  <span class="text-brand-600" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="fullname"
+                  name="fullname"
+                  required
+                  class="form-input"
+                  placeholder="Ví dụ: Nguyễn Văn An"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div class="form-group">
+                  <label for="email" class="text-sm font-semibold text-ink">
+                    Địa chỉ Email
+                    <span class="text-brand-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    class="form-input"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone" class="text-sm font-semibold text-ink">
+                    Số điện thoại
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="0912 345 678"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="topic" class="text-sm font-semibold text-ink">
+                  Chủ đề cần hỗ trợ
+                  <span class="text-brand-600" aria-hidden="true">*</span>
+                </label>
+                <select id="topic" name="topic" required class="form-input">
+                  <option value="">-- Chọn chủ đề --</option>
+                  <option value="cv-advice">Tư vấn chọn mẫu CV phù hợp</option>
+                  <option value="technical">
+                    Lỗi xuất PDF / Lỗi định dạng
+                  </option>
+                  <option value="pricing">
+                    Thanh toán & Gói tài khoản Pro
+                  </option>
+                  <option value="enterprise">
+                    Đăng ký gói Nhóm / Doanh nghiệp
+                  </option>
+                  <option value="other">Góp ý tính năng mới</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="text-sm font-semibold text-ink">
+                  Nội dung tin nhắn
+                  <span class="text-brand-600" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  class="form-input resize-y"
+                  placeholder="Mô tả chi tiết câu hỏi hoặc vấn đề bạn gặp phải..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg w-full sm:w-auto self-start"
+              >
+                Gửi yêu cầu hỗ trợ
+              </button>
+            </form>
+          </div>
+
+          <div class="flex flex-col gap-6 lg:col-span-5">
+            <div class="card flex flex-col gap-6">
+              <h3 class="text-xl font-bold">Thông tin liên hệ trực tiếp</h3>
+
+              <dl class="flex flex-col gap-6 text-sm">
+                <div class="flex flex-col gap-1">
+                  <dt class="font-semibold text-muted">
+                    Email hỗ trợ kỹ thuật
+                  </dt>
+                  <dd class="text-base font-bold text-brand-600">
+                    <a href="mailto:support@createcv.vn" class="hover:underline"
+                      >support@createcv.vn</a
+                    >
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <dt class="font-semibold text-muted">Hotline tư vấn</dt>
+                  <dd class="text-base font-bold text-ink">
+                    <a href="tel:0901234567" class="hover:text-brand-600"
+                      >0901 234 567 (8:00 – 21:00)</a
+                    >
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <dt class="font-semibold text-muted">Địa chỉ văn phòng</dt>
+                  <dd class="text-ink">
+                    Tầng 5, Tòa nhà Công nghệ, Khu Đô thị Đại học Quốc gia
+                    TP.HCM
+                  </dd>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <dt class="font-semibold text-muted">
+                    Thời gian cam kết phản hồi
+                  </dt>
+                  <dd class="text-ink font-medium">
+                    Trong vòng 2 giờ làm việc qua Email hoặc Zalo Official.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card bg-brand-50 border-brand-100 flex flex-col gap-3">
+              <span class="badge bg-brand-600 text-white self-start"
+                >Ưu đãi sinh viên</span
+              >
+              <h4 class="font-bold text-brand-900">
+                Dành riêng cho các trường Đại học
+              </h4>
+              <p class="text-sm text-brand-900 leading-relaxed">
+                Các Câu lạc bộ sinh viên và Đoàn khoa cần tài khoản Pro cho
+                workshop hướng nghiệp xin vui lòng liên hệ trực tiếp qua email
+                để nhận tài trợ 100%.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line bg-surface-alt">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between"
+      >
+        <div class="flex flex-col gap-2">
+          <a href="./index.html" class="flex items-center gap-2.5">
+            <span
+              class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 font-display text-base font-extrabold text-white"
+              >CV</span
+            >
+            <span class="font-display text-lg font-extrabold">Create CV</span>
+          </a>
+          <p class="text-sm text-muted">
+            Nền tảng tạo CV chuẩn ATS dành cho sinh viên và người đi làm.
+          </p>
+        </div>
+        <ul class="flex flex-wrap gap-6 text-sm font-medium text-muted">
+          <li>
+            <a href="./index.html" class="hover:text-brand-600">Trang chủ</a>
+          </li>
+          <li>
+            <a href="./pricing.html" class="hover:text-brand-600">Bảng giá</a>
+          </li>
+          <li>
+            <a href="./contact.html" class="hover:text-brand-600"
+              >Liên hệ & Hỗ trợ</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div
+        class="border-t border-line px-5 py-4 text-center text-xs text-muted"
+      >
+        © 2026 Create CV. Bản quyền thuộc về đề tài Thực hành Thiết kế Web.
+      </div>
+    </footer>
+
+    <button
+      type="button"
+      id="nut-len-dau"
+      class="to-top btn btn-primary p-3 rounded-full shadow-lg"
+      aria-label="Lên đầu trang"
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
 </html>
