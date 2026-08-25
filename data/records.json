@@ -1,14 +1,110 @@
 [
-  { "id": "TXN-001", "trader": "Nguyễn Văn An", "category": "Điện tử", "weight": 2.5, "amount": 1500000, "date": "2026-08-01", "status": "completed" },
-  { "id": "TXN-002", "trader": "Trần Thị Bình", "category": "Thời trang", "weight": 0.8, "amount": 350000, "date": "2026-08-03", "status": "pending" },
-  { "id": "TXN-003", "trader": "Lê Minh Châu", "category": "Thực phẩm", "weight": 5.0, "amount": 280000, "date": "2026-08-05", "status": "cancelled" },
-  { "id": "TXN-004", "trader": "Phạm Quốc Dũng", "category": "Điện tử", "weight": 1.2, "amount": 4200000, "date": "2026-08-07", "status": "completed" },
-  { "id": "TXN-005", "trader": "Hoàng Thị Em", "category": "Sách", "weight": 3.1, "amount": 195000, "date": "2026-08-10", "status": "pending" },
-  { "id": "TXN-006", "trader": "Vũ Đức Phong", "category": "Thời trang", "weight": 1.5, "amount": 620000, "date": "2026-08-12", "status": "completed" },
-  { "id": "TXN-007", "trader": "Đặng Thị Giang", "category": "Thực phẩm", "weight": 8.0, "amount": 510000, "date": "2026-08-14", "status": "pending" },
-  { "id": "TXN-008", "trader": "Bùi Thanh Hải", "category": "Điện tử", "weight": 0.5, "amount": 8900000, "date": "2026-08-16", "status": "cancelled" },
-  { "id": "TXN-009", "trader": "Ngô Thị Hoa", "category": "Sách", "weight": 2.0, "amount": 130000, "date": "2026-08-18", "status": "completed" },
-  { "id": "TXN-010", "trader": "Đinh Văn Khoa", "category": "Thời trang", "weight": 0.9, "amount": 780000, "date": "2026-08-20", "status": "pending" },
-  { "id": "TXN-011", "trader": "Lý Thị Lan", "category": "Thực phẩm", "weight": 6.5, "amount": 420000, "date": "2026-08-21", "status": "completed" },
-  { "id": "TXN-012", "trader": "Mai Đức Long", "category": "Điện tử", "weight": 3.3, "amount": 2750000, "date": "2026-08-22", "status": "cancelled" }
+  {
+    "id": "TXN-001",
+    "trader": "Nguyễn Văn An",
+    "category": "Điện tử",
+    "experience": 3,
+    "amount": 1500000,
+    "date": "2026-08-01",
+    "status": "completed"
+  },
+  {
+    "id": "TXN-002",
+    "trader": "Trần Thị Bình",
+    "category": "Thời trang",
+    "experience": 1,
+    "amount": 350000,
+    "date": "2026-08-03",
+    "status": "pending"
+  },
+  {
+    "id": "TXN-003",
+    "trader": "Lê Minh Châu",
+    "category": "Thực phẩm",
+    "experience": 5,
+    "amount": 280000,
+    "date": "2026-08-05",
+    "status": "cancelled"
+  },
+  {
+    "id": "TXN-004",
+    "trader": "Phạm Quốc Dũng",
+    "category": "Điện tử",
+    "experience": 2,
+    "amount": 4200000,
+    "date": "2026-08-07",
+    "status": "completed"
+  },
+  {
+    "id": "TXN-005",
+    "trader": "Hoàng Thị Em",
+    "category": "Sách",
+    "experience": 3,
+    "amount": 195000,
+    "date": "2026-08-10",
+    "status": "pending"
+  },
+  {
+    "id": "TXN-006",
+    "trader": "Vũ Đức Phong",
+    "category": "Thời trang",
+    "experience": 2,
+    "amount": 620000,
+    "date": "2026-08-12",
+    "status": "completed"
+  },
+  {
+    "id": "TXN-007",
+    "trader": "Đặng Thị Giang",
+    "category": "Thực phẩm",
+    "experience": 8,
+    "amount": 510000,
+    "date": "2026-08-14",
+    "status": "pending"
+  },
+  {
+    "id": "TXN-008",
+    "trader": "Bùi Thanh Hải",
+    "category": "Điện tử",
+    "experience": 1,
+    "amount": 8900000,
+    "date": "2026-08-16",
+    "status": "cancelled"
+  },
+  {
+    "id": "TXN-009",
+    "trader": "Ngô Thị Hoa",
+    "category": "Sách",
+    "experience": 2,
+    "amount": 130000,
+    "date": "2026-08-18",
+    "status": "completed"
+  },
+  {
+    "id": "TXN-010",
+    "trader": "Đinh Văn Khoa",
+    "category": "Thời trang",
+    "experience": 1,
+    "amount": 780000,
+    "date": "2026-08-20",
+    "status": "pending"
+  },
+  {
+    "id": "TXN-011",
+    "trader": "Lý Thị Lan",
+    "category": "Thực phẩm",
+    "experience": 7,
+    "amount": 420000,
+    "date": "2026-08-21",
+    "status": "completed"
+  },
+  {
+    "id": "TXN-012",
+    "trader": "Mai Đức Long",
+    "category": "Điện tử",
+    "experience": 3,
+    "amount": 2750000,
+    "date": "2026-08-22",
+    "status": "cancelled"
+  }
 ]
